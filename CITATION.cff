@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this reference implementation, please cite it via the Zenodo version DOI."
+title: "MVC: Minimum Verifiable Closed-loop — 可复现参考实现"
+type: software
+authors:
+  - family-names: "DING"
+    given-names: "Tianrong"
+    orcid: "https://orcid.org/0009-0000-8352-2442"
+    affiliation: "Tsinghua University"
+version: 0.2.0
+date-released: 2026-12-07
+doi: "DOI: 10.5281/zenodo.24945587"
+repository-code: "https://github.com/DingNova/ontology-mvc"
+license: CC-BY-4.0
+abstract: >-
+  OWL2/RDF 参考实现、SHACL 约束库、能力问题(CQ)测试集、符合性对照表、
+  验证试点报告、语义访问控制不变式反例集与跨实现 benchmark。
+  定位为公开可复现参考实现；A1-A4 模拟件非送审材料。
+keywords:
+  - ontology
+  - OWL2
+  - SHACL
+  - semantic interoperability
+  - trusted access control
+  - benchmark
