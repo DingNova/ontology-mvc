@@ -1,5 +1,4 @@
-# MVC · 一源两包（One Source, Two Packages）
-
+# Ontology MVC 本体智能 
 ## 快速开始
 
 ```bash
