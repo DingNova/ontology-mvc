@@ -29,5 +29,3 @@ make report      # 重建两包索引、证据台账、完成情况报告
 1. `REPORT.md` —— 完成情况与人工配合清单；
 2. `packages/Package-A-CESI标准岗.md` / `packages/Package-B-CAICT科研岗.md`；
 3. `evidence/EVIDENCE.md` —— 证据分级台账（E0 为主，禁止越级声称）。
-
-> 两包共用同一 L0 DOI（待回填）与同一份原始数据，不得出现两套事实、两个数字。
