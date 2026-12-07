@@ -1,7 +1,5 @@
 # MVC · 一源两包（One Source, Two Packages）
 
-按一源两包交付规范组织：唯一工件源 → Package-A（CESI 标准岗）/ Package-B（CAICT 科研岗）。
-
 ## 快速开始
 
 ```bash
