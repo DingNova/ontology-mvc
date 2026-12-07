@@ -40,8 +40,8 @@ python -m venv .venv
 
 ## 4 引用与时间戳
 
-- `CITATION.cff`（含 ORCID 占位，需人工 N-03 回填）；
-- Zenodo 版本 DOI 与 GitHub release 集成待 N-01；IRI/PURL 可解析注册待 N-02；
+- `CITATION.cff`；
+-  "DOI: 10.5281/zenodo.24945587"
+-  https://github.com/DingNova/ontology-mvc/
+-  IRI/PURL 可解析注册待 N-02；
 - CI 报告链接待 N-09 回填本文件与 `evidence/EVIDENCE.md`。
-
-> 在上述三项完成前，本工程证据级别为 **E0（自测）**，不得表述为「公开可复现参考实现（E1）」。
