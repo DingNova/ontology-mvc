@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-07T15:49:17+08:00",
+  "triples": 582,
+  "owl_classes": 33,
+  "object_properties": 14,
+  "datatype_properties": 12,
+  "named_individuals": 0,
+  "shacl_node_shapes": 10,
+  "subclass_axioms": 20,
+  "sources": [
+    "core.ttl",
+    "industry_std.ttl",
+    "industry_ep.ttl",
+    "instances.ttl"
+  ],
+  "graph_sha256": "b4b6321a78978205952aca52a8e183d46e53d8c220bd62b356af3f2198bacff8",
+  "iri_placeholder_note": "IRI 前缀 https://example.org/ 为演示占位。正式发布/贯标前须人工注册持久 IRI（w3id.org 或本单位域名）并批量替换。"
+}

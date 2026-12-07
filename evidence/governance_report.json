@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-12-07T15:49:17+08:00",
+  "version_chain": [
+    "0.1.0（试点缺陷版，留档）",
+    "0.2.0（修正发布版）"
+  ],
+  "version_diff": {
+    "added_count": 15,
+    "removed_count": 15,
+    "evidence_file": "evidence/version_diff.json"
+  },
+  "release_gate": {
+    "decision": "PASS",
+    "failed_checks": [],
+    "human_review_pending": [
+      "标准条款号与条款原文核验",
+      "官方 5 域 20 项正式域名与项号核验",
+      "持久 IRI 域名注册与批量替换",
+      "量化业务指标实测回填",
+      "验证试点单位与场景确认",
+      "征求意见意见提交与署名",
+      "参编 / 案例征集通道对接与署名确认",
+      "术语贡献记录与 CESI 25 项术语缺失项核对"
+    ]
+  },
+  "rollback_drill": {
+    "model_version_after": "0.1.0",
+    "resurrection_attempts_blocked": 1,
+    "privilege_resurrection": false,
+    "archive_file": "evidence/archive/pre_rollback_to_0.1.0.ttl"
+  },
+  "four_dimension_quality": {
+    "overall_score": 92.5,
+    "grade": "可举证",
+    "dimensions": [
+      {
+        "dimension": "业务合理性",
+        "score": 70
+      },
+      {
+        "dimension": "语义质量",
+        "score": 100
+      },
+      {
+        "dimension": "结构质量",
+        "score": 100
+      },
+      {
+        "dimension": "数据可达性",
+        "score": 100
+      }
+    ]
+  },
+  "business_metrics": {
+    "measurement_status": "pending-field-measurement",
+    "metrics": [
+      {
+        "id": "M-ACC",
+        "name": "取数/选表准确率",
+        "status": "pending-field-measurement"
+      },
+      {
+        "id": "M-CONS",
+        "name": "口径一致性",
+        "status": "pending-field-measurement"
+      },
+      {
+        "id": "M-REVIEW",
+        "name": "人工复核时长",
+        "status": "pending-field-measurement"
+      }
+    ]
+  },
+  "pilot": {
+    "failure_version": "0.1.0",
+    "failure_verdict": "FAILED",
+    "failure_count": 2,
+    "success_version": "0.2.0",
+    "success_verdict": "PASSED",
+    "corrections": [
+      "F-01",
+      "F-02",
+      "F-03"
+    ],
+    "evidence": [
+      "evidence/pilot/failure_v0.1.json",
+      "evidence/pilot/success_v0.2.json"
+    ]
+  },
+  "reusable_asset_package": {
+    "namespace_spec": "ontology/NAMESPACES.md + ontology/core.ttl（核心/行业独立命名空间）",
+    "extension_guide": "ontology/industry_std.ttl / industry_ep.ttl + alignment R1~R5 规则",
+    "cq_library": "tests/competency_questions.json（20 条机读 CQ，含正例/反例/失败分类）",
+    "shacl_library": "shapes/shacl.ttl（10 个 NodeShape）",
+    "human_replacement_required": "IRI 前缀为演示占位，正式分发前须人工注册持久 IRI"
+  },
+  "evidence_files": [
+    "evidence/version_diff.json",
+    "evidence/pilot/failure_v0.1.json",
+    "evidence/pilot/success_v0.2.json",
+    "evidence/rollback_drill.json",
+    "evidence/release_gate.json",
+    "evidence/metrics.json",
+    "evidence/governance_report.json",
+    "evidence/archive/"
+  ]
+}

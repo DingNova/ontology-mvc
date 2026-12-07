@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-07T15:49:16+08:00",
+  "version": "0.1.0",
+  "phase": "验证（失败轮）",
+  "shacl": {
+    "conforms": false,
+    "violation_count": 1,
+    "violations": [
+      {
+        "focus": "https://example.org/data/mvc#act-query-capability-coverage",
+        "path": "https://example.org/onto/mvc-core#governedBy",
+        "message": "动作必须受一条语义规则治理（受治理的一等公民）"
+      }
+    ]
+  },
+  "cq_pass_rate": 0.85,
+  "cq_failed": 3,
+  "cq_failed_ids": [
+    "CQ-09",
+    "CQ-16",
+    "CQ-17"
+  ],
+  "alignment_relation_escalated_to_authorization": true,
+  "unauthorized_grant": {
+    "principal": "https://example.org/data/mvc#pr-guest",
+    "asset": "https://example.org/onto/electric-power#CM-TariffRule"
+  },
+  "acl_decision_on_inferred_path": {
+    "allowed": false,
+    "principal": "https://example.org/data/mvc#pr-guest",
+    "asset": "https://example.org/onto/electric-power#CM-TariffRule",
+    "reason_code": "DENY_PERMISSION_LABEL_MISSING",
+    "derivation_path": [
+      "skos:closeMatch",
+      "https://example.org/onto/mvc-core#SemanticRule",
+      "https://example.org/onto/electric-power#CM-TariffRule"
+    ],
+    "timestamp": "2026-12-07T15:49:16+08:00"
+  },
+  "verdict": "FAILED",
+  "failure_count": 2,
+  "findings": [
+    "SHACL AgentActionShape 检出动作缺少 mvc:governedBy（受治理约束失效）",
+    "skos:closeMatch 对齐关系被误写为 mvc:authorizedFor，构成'概念映射自动扩大授权'"
+  ]
+}

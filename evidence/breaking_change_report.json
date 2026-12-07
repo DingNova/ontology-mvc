@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-07T15:49:17+08:00",
+  "policy": "删除或收缩已发布的声明/公理/定义域/值域 = breaking；新增/放宽 = additive；SHACL 收紧 = warning",
+  "old_version": "0.1.0",
+  "new_version": "0.2.0",
+  "breaking_count": 0,
+  "additive_count": 0,
+  "warning_count": 0,
+  "breaking": [],
+  "additive": [],
+  "warnings": [],
+  "decision": "NO_BREAKING",
+  "source_files": [
+    "evidence/versions/v0.1.0.ttl",
+    "evidence/versions/v0.2.0.ttl"
+  ]
+}

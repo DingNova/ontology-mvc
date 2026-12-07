@@ -1,0 +1,80 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix mvc:  <https://example.org/onto/mvc-core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# ==========================================================================
+# SHACL 约束集（发布门禁的机器可判据）
+# 每个 Shape 对应 AXIOMS.md 中一条公理，且由 conformance/matrix 逐条举证
+# ==========================================================================
+<https://example.org/onto/mvc-shapes> a owl:Ontology ; dct:title "MVC SHACL 约束集"@zh .
+
+<#SemanticAssetShape> a sh:NodeShape ;
+    sh:name "语义资产形状"@zh ;
+    sh:targetClass mvc:SemanticAsset ;
+    sh:property [
+        sh:path mvc:iriTemplate ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^https://example\\.org/" ;
+        sh:message "语义资产必须有唯一且符合命名空间规范的 IRI 模板"@zh
+    ] .
+
+<#ConceptModelShape> a sh:NodeShape ;
+    sh:name "概念模型形状"@zh ;
+    sh:targetClass mvc:ConceptModel ;
+    sh:property [ sh:path mvc:definedIn ; sh:minCount 1 ; sh:maxCount 1 ; sh:class mvc:Namespace ] ;
+    sh:property [ sh:path mvc:sourceId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+<#NamespaceShape> a sh:NodeShape ;
+    sh:name "命名空间形状"@zh ;
+    sh:targetClass mvc:Namespace ;
+    sh:property [ sh:path mvc:namespaceIRI ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+<#IndustryExtensionShape> a sh:NodeShape ;
+    sh:name "行业扩展形状"@zh ;
+    sh:targetClass mvc:IndustryExtension ;
+    sh:property [ sh:path mvc:extends ; sh:minCount 1 ; sh:class mvc:Namespace ;
+                  sh:message "行业扩展必须显式声明扩展自哪个命名空间（二级架构映射规则 R1）"@zh ] .
+
+<#CapabilityItemShape> a sh:NodeShape ;
+    sh:name "能力项形状"@zh ;
+    sh:targetClass mvc:CapabilityItem ;
+    sh:property [ sh:path mvc:evidencedBy ; sh:minCount 1 ; sh:class mvc:ConformanceEvidence ;
+                  sh:message "能力项必须至少挂 1 份符合性证据（不过关不发布）"@zh ] .
+
+<#ConformanceEvidenceShape> a sh:NodeShape ;
+    sh:name "符合性证据形状"@zh ;
+    sh:targetClass mvc:ConformanceEvidence ;
+    sh:property [ sh:path mvc:verificationStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "satisfied" "partial" "pending-human-review" ) ] ;
+    sh:property [ sh:path mvc:mapsToCapability ; sh:minCount 1 ; sh:class mvc:CapabilityItem ] .
+
+<#AgentActionShape> a sh:NodeShape ;
+    sh:name "智能体动作形状"@zh ;
+    sh:targetClass mvc:AgentAction ;
+    sh:property [ sh:path mvc:governedBy ; sh:minCount 1 ; sh:class mvc:SemanticRule ;
+                  sh:message "动作必须受一条语义规则治理（受治理的一等公民）"@zh ] ;
+    sh:property [ sh:path mvc:loggedIn ; sh:minCount 1 ; sh:class mvc:AuditRecord ;
+                  sh:message "动作写回必须有审计记录留痕"@zh ] ;
+    sh:property [ sh:path mvc:requiredPermission ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path mvc:auditRequired ; sh:minCount 1 ; sh:hasValue true ] ;
+    sh:property [ sh:path mvc:consumes ; sh:minCount 1 ; sh:class mvc:SemanticAsset ] .
+
+<#AlignmentRelationShape> a sh:NodeShape ;
+    sh:name "对齐关系形状"@zh ;
+    sh:targetClass mvc:AlignmentRelation ;
+    sh:property [ sh:path mvc:alignmentType ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "exactMatch" "closeMatch" "broader" "narrower" "relatedMatch" "homonym" "synonym" ) ] ;
+    sh:property [ sh:path mvc:derivedFrom ; sh:minCount 1 ; sh:class mvc:SemanticAsset ] .
+
+<#InferenceResultShape> a sh:NodeShape ;
+    sh:name "推理结果形状"@zh ;
+    sh:targetClass mvc:InferenceResult ;
+    sh:property [ sh:path mvc:derivedFrom ; sh:minCount 1 ; sh:class mvc:SemanticAsset ] .
+
+<#RevocationRecordShape> a sh:NodeShape ;
+    sh:name "撤销记录形状"@zh ;
+    sh:targetClass mvc:RevocationRecord ;
+    sh:property [ sh:path mvc:issuedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .

@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-07T15:49:15+08:00",
+  "session_id": "MVC-AGENT-0.2.0",
+  "three_phases": [
+    "QUERY",
+    "REASON",
+    "ACT"
+  ],
+  "steps": 6,
+  "discovered_actions": 3,
+  "query_row_count": 20,
+  "inferred_triples": 52,
+  "writeback_new_triples": [
+    [
+      "https://example.org/data/mvc#agent-audit-01",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "https://example.org/onto/mvc-core#AuditRecord"
+    ],
+    [
+      "https://example.org/data/mvc#agent-audit-01",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "https://example.org/onto/mvc-core#SemanticAsset"
+    ],
+    [
+      "https://example.org/data/mvc#agent-audit-01",
+      "https://example.org/onto/mvc-core#iriTemplate",
+      "https://example.org/data/mvc#agent-audit-01"
+    ],
+    [
+      "https://example.org/data/mvc#agent-audit-01",
+      "https://example.org/onto/mvc-core#issuedAt",
+      "2026-12-06T18:30:00+08:00"
+    ],
+    [
+      "https://example.org/data/mvc#agent-audit-01",
+      "https://example.org/onto/mvc-core#derivedFrom",
+      "https://example.org/data/mvc#asset-core-concept-model"
+    ],
+    [
+      "https://example.org/data/mvc#agent-audit-01",
+      "http://www.w3.org/2004/02/skos/core#prefLabel",
+      "智能体写回审计记录"
+    ],
+    [
+      "https://example.org/data/mvc#act-query-capability-coverage",
+      "https://example.org/onto/mvc-core#loggedIn",
+      "https://example.org/data/mvc#agent-audit-01"
+    ],
+    [
+      "https://example.org/data/mvc#agent-inference-01",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "https://example.org/onto/mvc-core#InferenceResult"
+    ],
+    [
+      "https://example.org/data/mvc#agent-inference-01",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "https://example.org/onto/mvc-core#SemanticAsset"
+    ],
+    [
+      "https://example.org/data/mvc#agent-inference-01",
+      "https://example.org/onto/mvc-core#iriTemplate",
+      "https://example.org/data/mvc#agent-inference-01"
+    ],
+    [
+      "https://example.org/data/mvc#agent-inference-01",
+      "https://example.org/onto/mvc-core#derivedFrom",
+      "https://example.org/data/mvc#asset-core-concept-model"
+    ]
+  ],
+  "writeback_shacl_conforms": true,
+  "permission_decisions": [
+    {
+      "allowed": true,
+      "principal": "https://example.org/data/mvc#pr-analyst",
+      "asset": "https://example.org/data/mvc#asset-core-concept-model",
+      "reason_code": "ALLOW_EXPLICIT_GRANT",
+      "derivation_path": [],
+      "timestamp": "2026-12-07T15:49:15+08:00"
+    },
+    {
+      "allowed": false,
+      "principal": "https://example.org/data/mvc#pr-analyst",
+      "asset": "https://example.org/onto/electric-power#CM-TariffRule",
+      "reason_code": "DENY_INFERENCE_ESCALATION",
+      "derivation_path": [
+        "skos:closeMatch",
+        "https://example.org/onto/mvc-core#SemanticRule",
+        "rdfs:subClassOf",
+        "https://example.org/onto/electric-power#CM-TariffRule"
+      ],
+      "timestamp": "2026-12-07T15:49:15+08:00"
+    },
+    {
+      "allowed": false,
+      "principal": "https://example.org/data/mvc#pr-analyst",
+      "asset": "https://example.org/data/mvc#asset-core-concept-model",
+      "reason_code": "DENY_REVOKED",
+      "derivation_path": [],
+      "timestamp": "2026-12-07T15:49:15+08:00"
+    }
+  ],
+  "audit_chain": {
+    "entries": 6,
+    "broken_links": [],
+    "chain_valid": true
+  },
+  "acl_state_after_session": {
+    "grants": {
+      "https://example.org/data/mvc#pr-analyst": [
+        "https://example.org/data/mvc#asset-core-shacl",
+        "https://example.org/data/mvc#asset-semantic-model"
+      ],
+      "https://example.org/data/mvc#pr-auditor": [
+        "https://example.org/data/mvc#ar-01",
+        "https://example.org/data/mvc#ar-02",
+        "https://example.org/data/mvc#ar-03"
+      ]
+    },
+    "revocations": [
+      {
+        "principal": "https://example.org/data/mvc#pr-analyst",
+        "asset": "https://example.org/data/mvc#asset-core-concept-model",
+        "version_at_revocation": "0.2.0",
+        "irreversible": true,
+        "was_explicitly_granted": true,
+        "ts": "2026-12-07T15:49:15+08:00"
+      }
+    ]
+  },
+  "trace_file": "evidence/agent_trace.jsonl",
+  "audit_log_file": "evidence/agent_audit_log.jsonl"
+}

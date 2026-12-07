@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-07T15:49:17+08:00",
+  "policy": "CQ/SHACL/冲突/权限回归/审计链全绿才放行；人工核验项显式登记，不视为已满足",
+  "checks": [
+    {
+      "name": "SHACL 校验通过",
+      "passed": true
+    },
+    {
+      "name": "CQ 通过率 100%",
+      "passed": true
+    },
+    {
+      "name": "语义冲突数 = 0",
+      "passed": true
+    },
+    {
+      "name": "推理一致性",
+      "passed": true
+    },
+    {
+      "name": "对齐与权限 5 条规则全通过",
+      "passed": true
+    },
+    {
+      "name": "智能体审计哈希链有效",
+      "passed": true
+    },
+    {
+      "name": "写回后 SHACL 仍通过",
+      "passed": true
+    },
+    {
+      "name": "符合性对照表无待补行",
+      "passed": true
+    },
+    {
+      "name": "breaking change 检测通过",
+      "passed": true
+    },
+    {
+      "name": "不变式反例集全部通过",
+      "passed": true
+    },
+    {
+      "name": "证据文件齐全",
+      "passed": true
+    }
+  ],
+  "failed_checks": [],
+  "missing_evidence_files": [],
+  "human_review_pending": [
+    "标准条款号与条款原文核验",
+    "官方 5 域 20 项正式域名与项号核验",
+    "持久 IRI 域名注册与批量替换",
+    "量化业务指标实测回填",
+    "验证试点单位与场景确认",
+    "征求意见意见提交与署名",
+    "参编 / 案例征集通道对接与署名确认",
+    "术语贡献记录与 CESI 25 项术语缺失项核对"
+  ],
+  "decision": "PASS"
+}

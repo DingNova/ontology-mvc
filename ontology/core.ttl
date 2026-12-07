@@ -1,0 +1,210 @@
+@prefix mvc:  <https://example.org/onto/mvc-core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# ==========================================================================
+# MVC 核心本体（通用级 / Core Ontology）
+# 结构原则：核心本体不动，行业用独立命名空间扩展（对应 GB/T 48000.3 路径）
+# IRI 前缀 https://example.org/ 为演示占位，正式发布前须人工注册持久 IRI。
+# ==========================================================================
+
+<https://example.org/onto/mvc-core> a owl:Ontology ;
+    owl:versionIRI <https://example.org/onto/mvc-core/0.2.0> ;
+    owl:versionInfo "0.2.0" ;
+    dct:title "MVC 核心本体（通用级）"@zh ;
+    rdfs:comment "定义语义资产、符合性证据、能力项、能力问题、智能体动作与授权的形式化概念层；核心层不含任何行业类。"@zh .
+
+# --------------------------------------------------------------------------
+# 1. 语义资产层次（静态 / 动态显式区分）
+# --------------------------------------------------------------------------
+mvc:SemanticAsset a owl:Class ; rdfs:label "语义资产"@zh .
+mvc:StaticSemanticAsset a owl:Class ;
+    rdfs:subClassOf mvc:SemanticAsset ; rdfs:label "静态语义资产"@zh .
+mvc:DynamicSemanticAsset a owl:Class ;
+    rdfs:subClassOf mvc:SemanticAsset ;
+    owl:disjointWith mvc:StaticSemanticAsset ;
+    rdfs:label "动态语义资产"@zh .
+
+mvc:ConceptModel a owl:Class ;
+    rdfs:subClassOf mvc:StaticSemanticAsset ; rdfs:label "概念模型"@zh .
+mvc:SemanticModel a owl:Class ;
+    rdfs:subClassOf mvc:StaticSemanticAsset ; rdfs:label "语义模型"@zh .
+mvc:SemanticRule a owl:Class ;
+    rdfs:subClassOf mvc:StaticSemanticAsset ; rdfs:label "语义规则"@zh .
+mvc:Instance a owl:Class ;
+    rdfs:subClassOf mvc:DynamicSemanticAsset ; rdfs:label "实例"@zh .
+mvc:AlignmentRelation a owl:Class ;
+    rdfs:subClassOf mvc:DynamicSemanticAsset ; rdfs:label "对齐关系"@zh .
+mvc:InferenceResult a owl:Class ;
+    rdfs:subClassOf mvc:DynamicSemanticAsset ; rdfs:label "推理结果"@zh .
+
+# --------------------------------------------------------------------------
+# 2. 命名空间与扩展架构（通用级 / 行业级二级架构）
+# --------------------------------------------------------------------------
+mvc:Namespace a owl:Class ; rdfs:label "命名空间"@zh .
+mvc:CoreOntology a owl:Class ;
+    rdfs:subClassOf mvc:Namespace ; rdfs:label "核心本体命名空间"@zh .
+mvc:IndustryExtension a owl:Class ;
+    rdfs:subClassOf mvc:Namespace ;
+    owl:disjointWith mvc:CoreOntology ;
+    rdfs:label "行业扩展命名空间"@zh .
+
+# --------------------------------------------------------------------------
+# 3. 标准符合性概念层
+# --------------------------------------------------------------------------
+mvc:Standard a owl:Class ; rdfs:label "标准文件"@zh .
+mvc:Clause a owl:Class ; rdfs:label "标准条款"@zh .
+mvc:CapabilityItem a owl:Class ; rdfs:label "能力项"@zh .
+mvc:ConformanceEvidence a owl:Class ; rdfs:label "符合性证据"@zh .
+mvc:CompetencyQuestion a owl:Class ; rdfs:label "能力问题(CQ)"@zh .
+mvc:ValidationCase a owl:Class ; rdfs:label "验证用例"@zh .
+mvc:QualityDimension a owl:Class ; rdfs:label "质量维度"@zh .
+mvc:Version a owl:Class ; rdfs:label "版本"@zh .
+
+# --------------------------------------------------------------------------
+# 4. 智能体消费与治理概念层
+# --------------------------------------------------------------------------
+mvc:AgentAction a owl:Class ; rdfs:label "智能体动作(一等公民)"@zh .
+mvc:AuditRecord a owl:Class ;
+    rdfs:subClassOf mvc:DynamicSemanticAsset ; rdfs:label "审计记录"@zh .
+mvc:RevocationRecord a owl:Class ;
+    rdfs:subClassOf mvc:AuditRecord ; rdfs:label "权限撤销记录"@zh .
+mvc:Principal a owl:Class ; rdfs:label "权限主体"@zh .
+mvc:Permission a owl:Class ; rdfs:label "授权"@zh .
+
+# --------------------------------------------------------------------------
+# 5. 对象属性（显式定义域 / 值域 / 关系方向）
+# --------------------------------------------------------------------------
+mvc:hasClause a owl:ObjectProperty ;
+    rdfs:domain mvc:Standard ; rdfs:range mvc:Clause ;
+    rdfs:label "包含条款"@zh .
+
+mvc:mapsToCapability a owl:ObjectProperty ;
+    rdfs:domain mvc:ConformanceEvidence ; rdfs:range mvc:CapabilityItem ;
+    owl:inverseOf mvc:evidencedBy ;
+    rdfs:label "映射到能力项"@zh .
+
+mvc:evidencedBy a owl:ObjectProperty ;
+    rdfs:domain mvc:CapabilityItem ; rdfs:range mvc:ConformanceEvidence ;
+    rdfs:label "由...举证"@zh .
+
+mvc:definedIn a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain mvc:ConceptModel ; rdfs:range mvc:Namespace ;
+    rdfs:label "定义于命名空间"@zh .
+
+mvc:extends a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain mvc:IndustryExtension ; rdfs:range mvc:Namespace ;
+    rdfs:label "扩展自"@zh .
+
+mvc:alignedWith a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain mvc:ConceptModel ; rdfs:range mvc:ConceptModel ;
+    rdfs:label "对齐于"@zh .
+
+mvc:consumes a owl:ObjectProperty ;
+    rdfs:domain mvc:AgentAction ; rdfs:range mvc:SemanticAsset ;
+    rdfs:label "消费语义资产"@zh .
+
+mvc:governedBy a owl:ObjectProperty ;
+    rdfs:domain mvc:AgentAction ; rdfs:range mvc:SemanticRule ;
+    rdfs:label "受治理于"@zh .
+
+mvc:loggedIn a owl:ObjectProperty ;
+    rdfs:domain mvc:AgentAction ; rdfs:range mvc:AuditRecord ;
+    rdfs:label "留痕于"@zh .
+
+mvc:derivedFrom a owl:ObjectProperty ;
+    rdfs:domain mvc:InferenceResult ; rdfs:range mvc:SemanticAsset ;
+    rdfs:label "推导自"@zh .
+
+mvc:authorizedFor a owl:ObjectProperty ;
+    rdfs:domain mvc:Principal ; rdfs:range mvc:SemanticAsset ;
+    rdfs:label "显式授权于"@zh .
+
+mvc:supersedes a owl:ObjectProperty ;
+    rdfs:domain mvc:Version ; rdfs:range mvc:Version ;
+    rdfs:label "取代版本"@zh .
+
+mvc:validatesItem a owl:ObjectProperty ;
+    rdfs:domain mvc:CompetencyQuestion ; rdfs:range mvc:CapabilityItem ;
+    rdfs:label "验证能力项"@zh .
+
+# --------------------------------------------------------------------------
+# 6. 数据属性（与对象属性显式区分）
+# --------------------------------------------------------------------------
+mvc:iriTemplate a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain mvc:SemanticAsset ; rdfs:range xsd:string ;
+    rdfs:label "IRI 模板"@zh .
+mvc:namespaceIRI a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain mvc:Namespace ; rdfs:range xsd:string ;
+    rdfs:label "命名空间 IRI"@zh .
+mvc:versionTag a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain mvc:Version ; rdfs:range xsd:string ;
+    rdfs:label "版本标签"@zh .
+mvc:clauseNo a owl:DatatypeProperty ;
+    rdfs:domain mvc:Clause ; rdfs:range xsd:string ;
+    rdfs:label "条款号(人工核验位)"@zh .
+mvc:verificationStatus a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain mvc:ConformanceEvidence ; rdfs:range xsd:string ;
+    rdfs:label "核验状态"@zh .
+mvc:passRate a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "通过率"@zh .
+mvc:issuedAt a owl:DatatypeProperty ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "发生时间"@zh .
+mvc:alignmentType a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain mvc:AlignmentRelation ; rdfs:range xsd:string ;
+    rdfs:label "对齐类型"@zh .
+mvc:requiredPermission a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain mvc:AgentAction ; rdfs:range xsd:string ;
+    rdfs:label "前置权限"@zh .
+mvc:auditRequired a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain mvc:AgentAction ; rdfs:range xsd:boolean ;
+    rdfs:label "必须留痕"@zh .
+mvc:grantedPermission a owl:DatatypeProperty ;
+    rdfs:domain mvc:Principal ; rdfs:range xsd:string ;
+    rdfs:label "已授予的权限标签"@zh .
+mvc:sourceId a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain mvc:ConceptModel ; rdfs:range xsd:string ;
+    rdfs:label "来源标识"@zh .
+
+# --------------------------------------------------------------------------
+# 7. 显式本体公理（AXIOMS.md 逐条给出 ID / 推理规则 / 验证用例）
+# --------------------------------------------------------------------------
+# A-01 静态与动态语义资产不相交
+#   mvc:StaticSemanticAsset owl:disjointWith mvc:DynamicSemanticAsset （已声明于类定义）
+# A-02 核心本体与行业扩展不相交
+#   mvc:IndustryExtension owl:disjointWith mvc:CoreOntology （已声明于类定义）
+# A-03 每个概念模型只定义于一个命名空间（FunctionalProperty，已声明）
+# A-04 行业扩展可分层（TransitiveProperty，已声明）
+# A-05 映射方向与举证方向互逆（inverseOf，已声明）
+
+mvc:VerifiedCapabilityItem a owl:Class ;
+    owl:equivalentClass [
+        a owl:Restriction ;
+        owl:onProperty mvc:evidencedBy ;
+        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass mvc:ConformanceEvidence
+    ] ;
+    rdfs:label "已举证能力项"@zh ;
+    rdfs:comment "A-06：能力项至少有 1 份符合性证据方为'已举证'；由 SHACL CapabilityItemShape 强制。"@zh .
+
+mvc:GovernedAction a owl:Class ;
+    rdfs:subClassOf mvc:AgentAction , [
+        a owl:Restriction ;
+        owl:onProperty mvc:governedBy ;
+        owl:someValuesFrom mvc:SemanticRule
+    ] ;
+    rdfs:label "受治理动作"@zh ;
+    rdfs:comment "A-07：动作必须有 governing 语义规则；由 SHACL AgentActionShape 强制。"@zh .
+
+# A-08 属性链公理：动作消费的资产所在命名空间可沿链推导
+mvc:consumesViaNamespace a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( mvc:consumes mvc:definedIn ) ;
+    rdfs:domain mvc:AgentAction ;
+    rdfs:range mvc:Namespace ;
+    rdfs:label "沿命名空间消费"@zh .

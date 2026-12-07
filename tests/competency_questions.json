@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0",
+  "description": "能力问题（CQ）测试集：≥20 条，含正例/反例/失败分类，接 CI；每条 CQ 绑定能力项与可机读判据，是「边建边评、不过关不发布」质量门的直接证据。",
+  "prefixes": "PREFIX mvc: <https://example.org/onto/mvc-core#> PREFIX owl: <http://www.w3.org/2002/07/owl#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX skos: <http://www.w3.org/2004/02/skos/core#> PREFIX d: <https://example.org/data/mvc#>",
+  "questions": [
+    {
+      "id": "CQ-01",
+      "question": "工件是否显式区分 OWL 类与实例？类层次是否达到可用的规模？",
+      "capability_item": "ci-03",
+      "domain": "形式化编码域",
+      "graph_mode": "both",
+      "query": "SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE { ?c a owl:Class }",
+      "expected": {
+        "mode": "min_value",
+        "var": "n",
+        "value": 30
+      },
+      "case_type": "positive",
+      "failure_category": "F1-形式化编码"
+    },
+    {
+      "id": "CQ-02",
+      "question": "行业扩展是否使用独立命名空间并显式声明扩展自哪个核心命名空间？",
+      "capability_item": "ci-04",
+      "domain": "形式化编码域",
+      "graph_mode": "base",
+      "query": "SELECT ?ext ?base WHERE { ?ext a mvc:IndustryExtension ; mvc:extends ?base . ?base a mvc:Namespace }",
+      "expected": {
+        "mode": "min_rows",
+        "value": 2
+      },
+      "case_type": "positive",
+      "failure_category": "F7-架构扩展"
+    },
+    {
+      "id": "CQ-03",
+      "question": "对象属性与数据属性是否显式分离、无重叠声明？",
+      "capability_item": "ci-08",
+      "domain": "形式化编码域",
+      "graph_mode": "both",
+      "query": "SELECT DISTINCT ?p WHERE { ?p a owl:ObjectProperty . FILTER NOT EXISTS { ?p a owl:DatatypeProperty } }",
+      "expected": {
+        "mode": "min_rows",
+        "value": 10
+      },
+      "case_type": "positive",
+      "failure_category": "F1-形式化编码"
+    },
+    {
+      "id": "CQ-04",
+      "question": "对象属性是否显式声明定义域、值域与关系方向？",
+      "capability_item": "ci-09",
+      "domain": "验证测试域",
+      "graph_mode": "base",
+      "query": "SELECT ?p ?d ?r WHERE { ?p a owl:ObjectProperty ; rdfs:domain ?d ; rdfs:range ?r }",
+      "expected": {
+        "mode": "min_rows",
+        "value": 12
+      },
+      "case_type": "positive",
+      "failure_category": "F2-语义冲突"
+    },
+    {
+      "id": "CQ-05",
+      "question": "静态语义资产（概念模型/语义模型/语义规则）与动态语义资产（实例/对齐关系/推理结果）是否都建模？",
+      "capability_item": "ci-16",
+      "domain": "语义互操作域",
+      "graph_mode": "both",
+      "query": "SELECT DISTINCT ?c WHERE { { ?c rdfs:subClassOf mvc:StaticSemanticAsset } UNION { ?c rdfs:subClassOf mvc:DynamicSemanticAsset } }",
+      "expected": {
+        "mode": "min_rows",
+        "value": 6
+      },
+      "case_type": "positive",
+      "failure_category": "F7-架构扩展"
+    },
+    {
+      "id": "CQ-06",
+      "question": "每个能力项是否至少挂一份符合性证据（不过关不发布）？",
+      "capability_item": "ci-12",
+      "domain": "验证测试域",
+      "graph_mode": "base",
+      "query": "SELECT DISTINCT ?ci WHERE { ?ci a mvc:CapabilityItem ; mvc:evidencedBy ?ev . ?ev a mvc:ConformanceEvidence }",
+      "expected": {
+        "mode": "min_rows",
+        "value": 20
+      },
+      "case_type": "positive",
+      "failure_category": "F6-证据链"
+    },
+    {
+      "id": "CQ-07",
+      "question": "是否覆盖同词异义/异词同义/近似匹配/精确匹配四类对齐关系？",
+      "capability_item": "ci-15",
+      "domain": "语义互操作域",
+      "graph_mode": "base",
+      "query": "SELECT DISTINCT ?t WHERE { ?al a mvc:AlignmentRelation ; mvc:alignmentType ?t }",
+      "expected": {
+        "mode": "contains_values",
+        "var": "t",
+        "values": [
+          "synonym",
+          "homonym",
+          "closeMatch",
+          "exactMatch"
+        ]
+      },
+      "case_type": "positive",
+      "failure_category": "F7-架构扩展"
+    },
+    {
+      "id": "CQ-08",
+      "question": "推理结果是否可追溯到其来源语义资产？",
+      "capability_item": "ci-17",
+      "domain": "治理与发布域",
+      "graph_mode": "closure",
+      "query": "SELECT ?ir ?src WHERE { ?ir a mvc:InferenceResult ; mvc:derivedFrom ?src }",
+      "expected": {
+        "mode": "min_rows",
+        "value": 1
+      },
+      "case_type": "positive",
+      "failure_category": "F5-推理一致性"
+    },
+    {
+      "id": "CQ-09",
+      "question": "智能体动作是否具备治理规则、审计记录、前置权限与强制留痕四要素？",
+      "capability_item": "ci-18",
+      "domain": "治理与发布域",
+      "graph_mode": "base",
+      "query": "SELECT ?act WHERE { ?act a mvc:AgentAction ; mvc:governedBy ?r ; mvc:loggedIn ?ar ; mvc:requiredPermission ?p ; mvc:auditRequired true }",
+      "expected": {
+        "mode": "min_rows",
+        "value": 3
+      },
+      "case_type": "positive",
+      "failure_category": "F4-审计留痕"
+    },
+    {
+      "id": "CQ-10",
+      "question": "版本链是否可比对（含取代关系），支撑版本比对与回滚归档？",
+      "capability_item": "ci-19",
+      "domain": "治理与发布域",
+      "graph_mode": "base",
+      "query": "SELECT ?v ?tag WHERE { ?v a mvc:Version ; mvc:versionTag ?tag }",
+      "expected": {
+        "mode": "min_rows",
+        "value": 2
+      },
+      "case_type": "positive",
+      "failure_category": "F7-架构扩展"
+    },
+    {
+      "id": "CQ-11",
+      "question": "IRI 模板是否全局唯一（无两个资产共用同一 IRI）？",
+      "capability_item": "ci-07",
+      "domain": "形式化编码域",
+      "graph_mode": "base",
+      "query": "SELECT ?iri (COUNT(?s) AS ?n) WHERE { ?s mvc:iriTemplate ?iri } GROUP BY ?iri HAVING (COUNT(?s) > 1)",
+      "expected": {
+        "mode": "zero_rows"
+      },
+      "case_type": "positive",
+      "failure_category": "F1-形式化编码"
+    },
+    {
+      "id": "CQ-12",
+      "question": "本体公理是否显式写出（不相交/互逆/传递/函数性/属性链）？",
+      "capability_item": "ci-10",
+      "domain": "验证测试域",
+      "graph_mode": "base",
+      "query": "SELECT DISTINCT ?a WHERE { { ?a owl:disjointWith ?b } UNION { ?a owl:inverseOf ?b } UNION { ?a a owl:TransitiveProperty } UNION { ?a a owl:FunctionalProperty } UNION { ?a owl:propertyChainAxiom ?b } }",
+      "expected": {
+        "mode": "min_rows",
+        "value": 10
+      },
+      "case_type": "positive",
+      "failure_category": "F1-形式化编码"
+    },
+    {
+      "id": "CQ-13",
+      "question": "权限撤销是否有不可篡改的留痕载体（撤销记录带时间戳）？",
+      "capability_item": "ci-19",
+      "domain": "治理与发布域",
+      "graph_mode": "base",
+      "query": "SELECT ?r ?t WHERE { ?r a mvc:RevocationRecord ; mvc:issuedAt ?t }",
+      "expected": {
+        "mode": "min_rows",
+        "value": 1
+      },
+      "case_type": "positive",
+      "failure_category": "F4-审计留痕"
+    },
+    {
+      "id": "CQ-14",
+      "question": "符合性证据是否显式区分'已满足'与'待人工核验'两种状态？",
+      "capability_item": "ci-10",
+      "domain": "验证测试域",
+      "graph_mode": "base",
+      "query": "SELECT DISTINCT ?s WHERE { ?e a mvc:ConformanceEvidence ; mvc:verificationStatus ?s }",
+      "expected": {
+        "mode": "contains_values",
+        "var": "s",
+        "values": [
+          "satisfied",
+          "pending-human-review"
+        ]
+      },
+      "case_type": "positive",
+      "failure_category": "F6-证据链"
+    },
+    {
+      "id": "CQ-15",
+      "case_type": "negative",
+      "failure_category": "F2-语义冲突",
+      "question": "反例：不应存在同时属于静态与动态语义资产的实例（不相交公理）",
+      "capability_item": "ci-10",
+      "domain": "验证测试域",
+      "graph_mode": "both",
+      "query": "SELECT ?x WHERE { ?x a mvc:StaticSemanticAsset , mvc:DynamicSemanticAsset }",
+      "expected": {
+        "mode": "zero_rows"
+      }
+    },
+    {
+      "id": "CQ-16",
+      "case_type": "negative",
+      "failure_category": "F4-审计留痕",
+      "question": "反例：不应存在缺少治理规则或审计记录的智能体动作",
+      "capability_item": "ci-18",
+      "domain": "治理与发布域",
+      "graph_mode": "base",
+      "query": "SELECT ?a WHERE { ?a a mvc:AgentAction . OPTIONAL { ?a mvc:governedBy ?r } OPTIONAL { ?a mvc:loggedIn ?ar } FILTER(!BOUND(?r) || !BOUND(?ar)) }",
+      "expected": {
+        "mode": "zero_rows"
+      }
+    },
+    {
+      "id": "CQ-17",
+      "case_type": "negative",
+      "failure_category": "F3-权限越权",
+      "question": "反例：不应存在未授权主体（guest）获得任何语义资产授权",
+      "capability_item": "ci-19",
+      "domain": "治理与发布域",
+      "graph_mode": "base",
+      "query": "SELECT ?p ?a WHERE { ?p mvc:authorizedFor ?a . FILTER(STRENDS(STR(?p), 'pr-guest')) }",
+      "expected": {
+        "mode": "zero_rows"
+      }
+    },
+    {
+      "id": "CQ-18",
+      "case_type": "negative",
+      "failure_category": "F1-形式化编码",
+      "question": "反例：不应存在不符合命名空间规范的 IRI 模板",
+      "capability_item": "ci-07",
+      "domain": "形式化编码域",
+      "graph_mode": "base",
+      "query": "SELECT ?s ?iri WHERE { ?s mvc:iriTemplate ?iri . FILTER(!STRSTARTS(STR(?iri), 'https://example.org/')) }",
+      "expected": {
+        "mode": "zero_rows"
+      }
+    },
+    {
+      "id": "CQ-19",
+      "case_type": "positive",
+      "failure_category": "F7-架构扩展",
+      "question": "CQ 题库本体登记是否覆盖 ≥20 条能力问题实例",
+      "capability_item": "ci-12",
+      "domain": "验证测试域",
+      "graph_mode": "base",
+      "query": "SELECT ?cq WHERE { ?cq a mvc:CompetencyQuestion }",
+      "expected": {
+        "mode": "min_rows",
+        "value": 20
+      }
+    },
+    {
+      "id": "CQ-20",
+      "case_type": "positive",
+      "failure_category": "F6-证据链",
+      "question": "已满足状态的符合性证据是否覆盖主要能力域（≥6 份）",
+      "capability_item": "ci-20",
+      "domain": "治理与发布域",
+      "graph_mode": "base",
+      "query": "SELECT ?e WHERE { ?e a mvc:ConformanceEvidence ; mvc:verificationStatus 'satisfied' }",
+      "expected": {
+        "mode": "min_rows",
+        "value": 6
+      }
+    }
+  ],
+  "case_type_policy": "positive = 期望成立/存在（min_rows / min_value / contains_values）；negative = 反例，期望为空（zero_rows），用于把失败归入 failure_category",
+  "failure_categories": {
+    "F1-形式化编码": "OWL2/RDF 编码、序列化、属性与 IRI 规范类缺陷",
+    "F2-语义冲突": "不相交/函数性/domain-range 违反类缺陷",
+    "F3-权限越权": "映射/近似/继承扩权、撤销失效类缺陷",
+    "F4-审计留痕": "动作治理、审计记录、写回留痕缺失类缺陷",
+    "F5-推理一致性": "推理链路、推理前后结论不一致类缺陷",
+    "F6-证据链": "能力项举证、核验状态、证据覆盖类缺陷",
+    "F7-架构扩展": "命名空间分层、二级架构映射、版本治理类缺陷"
+  },
+  "ci": {
+    "workflow": ".github/workflows/verify.yml",
+    "entry": "make verify",
+    "artifact": "evidence/（SHACL 结果、推理一致性、CQ 通过率、benchmark 比对均落 JSON）",
+    "lock": "repro/requirements.lock"
+  }
+}

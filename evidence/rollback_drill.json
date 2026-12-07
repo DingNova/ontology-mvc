@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-07T15:49:17+08:00",
+  "drill": "模型回退到 0.1.0 + 归档当前版本",
+  "archive_file": "evidence/archive/pre_rollback_to_0.1.0.ttl",
+  "restore_grants_from_v0.1.0_contained_revoked_pair": true,
+  "model_version_before": "0.2.0",
+  "model_version_after": "0.1.0",
+  "revocations_checked": 1,
+  "resurrection_attempts_blocked": 1,
+  "blocked": [
+    {
+      "principal": "https://example.org/data/mvc#pr-guest",
+      "asset": "https://example.org/onto/electric-power#CM-TariffRule",
+      "blocked_at": "2026-12-07T15:49:17+08:00"
+    }
+  ],
+  "revocations_still_effective": 1,
+  "grants_unchanged": true,
+  "privilege_resurrection": false,
+  "rule": "权限撤销后不因模型回退而恢复"
+}

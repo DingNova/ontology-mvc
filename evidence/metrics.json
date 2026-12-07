@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-07T15:49:15+08:00",
+  "measurement_status": "pending-field-measurement",
+  "why_human_required": "三项指标均需在真实业务环境采样；工程侧不得用模拟数据冒充实测结果",
+  "metrics": [
+    {
+      "id": "M-ACC",
+      "name": "取数/选表准确率",
+      "unit": "%",
+      "definition": "在给定自然语言取数需求下，智能体依据本体命中的表/字段与人工标注的标准答案一致的比例",
+      "formula": "正确命中次数 / 总需求条数 × 100",
+      "sample_requirement": "≥50 条真实取数需求，覆盖同词异义与异词同义各 ≥5 条",
+      "baseline": "接入本体前的人工选表准确率",
+      "value": null,
+      "baseline_value": null,
+      "status": "pending-field-measurement"
+    },
+    {
+      "id": "M-CONS",
+      "name": "口径一致性",
+      "unit": "%",
+      "definition": "跨源同一业务口径在本体对齐后取数结果一致的需求占比",
+      "formula": "跨源结果一致的需求数 / 跨源需求总数 × 100",
+      "sample_requirement": "≥30 条跨源需求，至少覆盖 SRC-A / SRC-B / SRC-C 两两组合",
+      "baseline": "对齐前跨源人工核对一致率",
+      "value": null,
+      "baseline_value": null,
+      "status": "pending-field-measurement"
+    },
+    {
+      "id": "M-REVIEW",
+      "name": "人工复核时长",
+      "unit": "min/次",
+      "definition": "单次取数结果由业务方人工复核确认所需的平均时长",
+      "formula": "复核总时长 / 复核次数",
+      "sample_requirement": "≥20 次复核，记录复核人、起止时间与是否打回",
+      "baseline": "接入本体前的平均人工复核时长",
+      "value": null,
+      "baseline_value": null,
+      "status": "pending-field-measurement"
+    }
+  ],
+  "how_to_cooperate": [
+    "由试点单位业务方提供需求样本与标准答案（含同词异义/异词同义专项样本）",
+    "按 formula 与 sample_requirement 记录原始数据与计算过程，保留复核签字",
+    "调用 python -c \"from mvc.governance.metrics import apply_field_measurement; apply_field_measurement({'M-ACC': ..., 'M-CONS': ..., 'M-REVIEW': ...})\" 回填",
+    "重跑 python -m mvc report，质量评估与成果集自动引用实测值"
+  ]
+}

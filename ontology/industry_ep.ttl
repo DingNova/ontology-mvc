@@ -1,0 +1,44 @@
+@prefix ep:   <https://example.org/onto/electric-power#> .
+@prefix std:  <https://example.org/onto/std-digital#> .
+@prefix mvc:  <https://example.org/onto/mvc-core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix d:    <https://example.org/data/mvc#> .
+
+# ==========================================================================
+# 行业级扩展 B：电力 / 能源（独立命名空间）
+# 用于演示"行业级 ↔ 通用级"二级架构映射与跨源同词异义消解
+# ==========================================================================
+<https://example.org/onto/electric-power> a owl:Ontology ;
+    owl:versionIRI <https://example.org/onto/electric-power/0.2.0> ;
+    owl:versionInfo "0.2.0" ;
+    dct:title "电力能源行业扩展"@zh ;
+    owl:imports <https://example.org/onto/mvc-core> .
+
+ep:BillingItem a owl:Class ;
+    rdfs:subClassOf mvc:Instance ; rdfs:label "账单计费项"@zh .
+ep:MeteringPoint a owl:Class ;
+    rdfs:subClassOf mvc:Instance ; rdfs:label "计量点"@zh .
+ep:TariffRule a owl:Class ;
+    rdfs:subClassOf mvc:SemanticRule ; rdfs:label "电价规则"@zh .
+
+# 关键：同词异义（"口径"）
+#   SRC-A（通用元数据目录）：口径 = 统计/数据口径
+#   SRC-C（电力目录）：口径 = 计量点计费口径
+# 二者不建立 exactMatch，显式登记为 homonym 消解实例
+ep:CM-BillingCaliber a mvc:ConceptModel ;
+    skos:prefLabel "口径（计量点计费口径）"@zh ;
+    mvc:definedIn d:ns-ep ;
+    mvc:sourceId "SRC-C" ;
+    mvc:iriTemplate "https://example.org/onto/electric-power#CM-BillingCaliber" .
+
+# 异词同义：电价规则 ≈ 语义规则（行业级 → 通用级，closeMatch）
+ep:CM-TariffRule a mvc:ConceptModel ;
+    skos:prefLabel "电价规则"@zh ;
+    mvc:definedIn d:ns-ep ;
+    mvc:sourceId "SRC-C" ;
+    mvc:iriTemplate "https://example.org/onto/electric-power#CM-TariffRule" ;
+    skos:closeMatch mvc:SemanticRule ;
+    mvc:alignedWith std:CM-CapabilityItem .

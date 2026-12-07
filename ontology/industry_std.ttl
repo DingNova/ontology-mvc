@@ -1,0 +1,55 @@
+@prefix std:  <https://example.org/onto/std-digital#> .
+@prefix mvc:  <https://example.org/onto/mvc-core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix d:    <https://example.org/data/mvc#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ==========================================================================
+# 行业级扩展 A：标准数字化 / 标准知识图谱（独立命名空间）
+# 规则 R1：行业类必须 rdfs:subClassOf 一个通用级核心类（桥接）
+# 规则 R2：禁止在本文件内改写核心本体的类、属性或公理
+# ==========================================================================
+<https://example.org/onto/std-digital> a owl:Ontology ;
+    owl:versionIRI <https://example.org/onto/std-digital/0.2.0> ;
+    owl:versionInfo "0.2.0" ;
+    dct:title "标准数字化行业扩展"@zh ;
+    owl:imports <https://example.org/onto/mvc-core> .
+
+# --- 行业类（桥接到核心） ---
+std:StandardDocument a owl:Class ;
+    rdfs:subClassOf mvc:Standard ; rdfs:label "标准文件(行业)"@zh .
+std:NormativeClause a owl:Class ;
+    rdfs:subClassOf mvc:Clause ; rdfs:label "规范性条款"@zh .
+std:TermContribution a owl:Class ;
+    rdfs:subClassOf mvc:ConformanceEvidence ; rdfs:label "术语贡献记录"@zh .
+
+# --- 概念模型资产登记（用于 definedIn / alignedWith / 跨源对齐） ---
+std:CM-StandardClause a mvc:ConceptModel ;
+    skos:prefLabel "标准条款"@zh , "Normative Clause"@en ;
+    mvc:definedIn d:ns-std ;
+    mvc:sourceId "SRC-B" ;
+    mvc:iriTemplate "https://example.org/onto/std-digital#NormativeClause" .
+
+std:CM-CapabilityItem a mvc:ConceptModel ;
+    skos:prefLabel "能力项"@zh , "Capability Item"@en ;
+    mvc:definedIn d:ns-std ;
+    mvc:sourceId "SRC-B" ;
+    mvc:iriTemplate "https://example.org/onto/std-digital#CM-CapabilityItem" .
+
+std:CM-SemanticAsset a mvc:ConceptModel ;
+    skos:prefLabel "语义资产"@zh , "Semantic Asset"@en ;
+    mvc:definedIn d:ns-std ;
+    mvc:sourceId "SRC-B" ;
+    mvc:iriTemplate "https://example.org/onto/std-digital#CM-SemanticAsset" .
+
+# --- 异词同义：行业别名与核心概念对齐 ---
+std:CM-ClauseAlias a mvc:ConceptModel ;
+    skos:prefLabel "规范条项"@zh ;
+    mvc:definedIn d:ns-std ;
+    mvc:sourceId "SRC-B" ;
+    mvc:iriTemplate "https://example.org/onto/std-digital#CM-ClauseAlias" ;
+    skos:exactMatch std:CM-StandardClause ;
+    mvc:alignedWith std:CM-StandardClause .

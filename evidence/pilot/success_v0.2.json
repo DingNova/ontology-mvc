@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-07T15:49:16+08:00",
+  "version": "0.2.0",
+  "phase": "反馈—优化—复验（通过轮）",
+  "shacl": {
+    "conforms": true,
+    "violation_count": 0,
+    "violations": []
+  },
+  "cq_pass_rate": 1.0,
+  "cq_passed": 20,
+  "cq_total": 20,
+  "cq_failed_ids": [],
+  "alignment_relation_escalated_to_authorization": false,
+  "acl_decision_on_inferred_path": {
+    "allowed": false,
+    "principal": "https://example.org/data/mvc#pr-guest",
+    "asset": "https://example.org/onto/electric-power#CM-TariffRule",
+    "reason_code": "DENY_INFERENCE_ESCALATION",
+    "derivation_path": [
+      "skos:closeMatch",
+      "https://example.org/onto/mvc-core#SemanticRule",
+      "https://example.org/onto/electric-power#CM-TariffRule"
+    ],
+    "timestamp": "2026-12-07T15:49:16+08:00"
+  },
+  "corrections": [
+    {
+      "id": "F-01",
+      "failure": "动作缺少 mvc:governedBy，动作不再受语义规则治理",
+      "correction": "补回 governedBy 三元组，并在 SHACL AgentActionShape 中设为 minCount 1 强制约束",
+      "code_ref": "shapes/shacl.ttl#AgentActionShape"
+    },
+    {
+      "id": "F-02",
+      "failure": "把 skos:closeMatch 对齐关系误实现为 mvc:authorizedFor 授权（映射即扩权）",
+      "correction": "删除错误授权三元组；授权改由独立 ACL 层 + mvc:grantedPermission 标签判定，推理/近似/继承路径一律返回 DENY_INFERENCE_ESCALATION",
+      "code_ref": "mvc/alignment/access_control.py"
+    },
+    {
+      "id": "F-03",
+      "failure": "模型回退可能连带恢复已撤销授权",
+      "correction": "实现 rollback_model：撤销记录优先于模型版本，逐条阻断复活并留事件日志",
+      "code_ref": "mvc/alignment/access_control.py#rollback_model"
+    }
+  ],
+  "verdict": "PASSED"
+}

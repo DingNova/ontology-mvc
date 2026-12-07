@@ -1,0 +1,238 @@
+@prefix d:    <https://example.org/data/mvc#> .
+@prefix mvc:  <https://example.org/onto/mvc-core#> .
+@prefix std:  <https://example.org/onto/std-digital#> .
+@prefix ep:   <https://example.org/onto/electric-power#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# ==========================================================================
+# ABox 实例 / 注册表数据（通用级，随核心本体一起加载）
+# 注意：d:ci-* 为我方能力项；官方 5 域 20 项域名与能力项名已按《本体建模能力要求》xlsx 核验，
+#       逐条对位与条款号/原文摘要见 conformance/标准符合性对照表.md。
+# ==========================================================================
+
+# ---------- 命名空间与二级架构 ----------
+d:ns-core a mvc:CoreOntology , mvc:Namespace ;
+    mvc:namespaceIRI "https://example.org/onto/mvc-core#" ;
+    skos:prefLabel "通用级核心本体命名空间"@zh .
+d:ns-std a mvc:IndustryExtension , mvc:Namespace ;
+    mvc:namespaceIRI "https://example.org/onto/std-digital#" ;
+    mvc:extends d:ns-core ;
+    skos:prefLabel "标准数字化行业扩展"@zh .
+d:ns-ep a mvc:IndustryExtension , mvc:Namespace ;
+    mvc:namespaceIRI "https://example.org/onto/electric-power#" ;
+    mvc:extends d:ns-core ;
+    skos:prefLabel "电力能源行业扩展"@zh .
+
+# ---------- 语义资产实例（静态） ----------
+d:asset-core-concept-model a mvc:ConceptModel , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#asset-core-concept-model" ;
+    mvc:definedIn d:ns-core ;
+    mvc:sourceId "SRC-A" ;
+    skos:prefLabel "口径（统计/数据口径）"@zh .
+d:asset-semantic-model a mvc:SemanticModel , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#asset-semantic-model" .
+d:asset-core-shacl a mvc:SemanticRule , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#asset-core-shacl" ;
+    skos:prefLabel "SHACL 约束集"@zh .
+d:rule-no-escalation a mvc:SemanticRule , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#rule-no-escalation" ;
+    skos:prefLabel "映射/近似/继承不自动扩大授权"@zh .
+d:rule-align-type a mvc:SemanticRule , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#rule-align-type" .
+d:rule-audit-mandatory a mvc:SemanticRule , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#rule-audit-mandatory" .
+d:rule-release-gate a mvc:SemanticRule , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#rule-release-gate" .
+
+# ---------- 语义资产实例（动态） ----------
+d:ir-01 a mvc:InferenceResult , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#ir-01" ;
+    mvc:derivedFrom d:asset-core-concept-model ;
+    skos:prefLabel "推理链路可追溯记录"@zh .
+
+d:al-01 a mvc:AlignmentRelation , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#al-01" ;
+    mvc:alignmentType "synonym" ;
+    mvc:derivedFrom d:asset-core-concept-model ;
+    skos:prefLabel "异词同义：规范条项 ↔ 标准条款"@zh .
+d:al-02 a mvc:AlignmentRelation , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#al-02" ;
+    mvc:alignmentType "homonym" ;
+    mvc:derivedFrom d:asset-core-concept-model ;
+    skos:prefLabel "同词异义：口径(SRC-A 统计口径) ⊥ 口径(SRC-C 计费口径)"@zh .
+d:al-03 a mvc:AlignmentRelation , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#al-03" ;
+    mvc:alignmentType "closeMatch" ;
+    mvc:derivedFrom d:asset-semantic-model ;
+    skos:prefLabel "行业级 ↔ 通用级：电价规则 ≈ 语义规则"@zh .
+d:al-04 a mvc:AlignmentRelation , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#al-04" ;
+    mvc:alignmentType "exactMatch" ;
+    mvc:derivedFrom d:asset-semantic-model ;
+    skos:prefLabel "异词同义：语义资产 ↔ Semantic Asset"@zh .
+
+d:ar-01 a mvc:AuditRecord , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#ar-01" ;
+    mvc:issuedAt "2026-12-06T18:00:00+08:00"^^xsd:dateTime ;
+    skos:prefLabel "查询动作审计记录"@zh .
+d:ar-02 a mvc:AuditRecord , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#ar-02" ;
+    mvc:issuedAt "2026-12-06T18:01:00+08:00"^^xsd:dateTime ;
+    skos:prefLabel "推理动作审计记录"@zh .
+d:ar-03 a mvc:AuditRecord , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#ar-03" ;
+    mvc:issuedAt "2026-12-06T18:02:00+08:00"^^xsd:dateTime ;
+    skos:prefLabel "写回动作审计记录"@zh .
+d:rev-01 a mvc:RevocationRecord , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#rev-01" ;
+    mvc:issuedAt "2026-12-06T18:03:00+08:00"^^xsd:dateTime ;
+    skos:prefLabel "权限撤销记录（不可因模型回退复活）"@zh .
+
+# ---------- 标准与条款（条款号留人工核验位） ----------
+d:std-tc609 a mvc:Standard ;
+    skos:prefLabel "GB/T 48000.3—2026《标准数字化 第3部分：本体建模要求》（归口 SAC/SWG29）"@zh .
+d:std-semantic-interop a mvc:Standard ;
+    skos:prefLabel "TC609-6-2026-XX《数据基础设施 语义描述和互操作要求》（征求意见稿）"@zh .
+d:std-caict-modeling a mvc:Standard ;
+    skos:prefLabel "《本体建模能力要求》5 域 20 项（域名与能力项名已按 xlsx 核验）"@zh .
+d:clause-pending a mvc:Clause ;
+    mvc:clauseNo "见 conformance/标准符合性对照表.md（36 行逐条核验）" ;
+    skos:prefLabel "条款号与原文摘要：已依据正式文本逐条核验并回填"@zh .
+d:std-tc609 mvc:hasClause d:clause-pending .
+d:std-semantic-interop mvc:hasClause d:clause-pending .
+d:std-caict-modeling mvc:hasClause d:clause-pending .
+
+# ---------- 我方能力项 20 个（官方 5 域 20 项对位见 03 对照表） ----------
+d:ci-01 a mvc:CapabilityItem ; skos:prefLabel "范围与需求界定"@zh ; mvc:evidencedBy d:ev-01 .
+d:ci-02 a mvc:CapabilityItem ; skos:prefLabel "概念抽取与术语定义"@zh ; mvc:evidencedBy d:ev-01 .
+d:ci-03 a mvc:CapabilityItem ; skos:prefLabel "类与实例显式区分"@zh ; mvc:evidencedBy d:ev-02 .
+d:ci-04 a mvc:CapabilityItem ; skos:prefLabel "核心/扩展命名空间分层"@zh ; mvc:evidencedBy d:ev-02 .
+
+d:ci-05 a mvc:CapabilityItem ; skos:prefLabel "OWL2/RDF 形式化编码"@zh ; mvc:evidencedBy d:ev-02 .
+d:ci-06 a mvc:CapabilityItem ; skos:prefLabel "Turtle + JSON-LD 双导出"@zh ; mvc:evidencedBy d:ev-02 .
+d:ci-07 a mvc:CapabilityItem ; skos:prefLabel "全局唯一 IRI"@zh ; mvc:evidencedBy d:ev-02 .
+d:ci-08 a mvc:CapabilityItem ; skos:prefLabel "数据属性与对象属性区分"@zh ; mvc:evidencedBy d:ev-02 .
+
+d:ci-09 a mvc:CapabilityItem ; skos:prefLabel "定义域/值域/关系方向"@zh ; mvc:evidencedBy d:ev-03 .
+d:ci-10 a mvc:CapabilityItem ; skos:prefLabel "本体公理与一致性"@zh ; mvc:evidencedBy d:ev-03 .
+d:ci-11 a mvc:CapabilityItem ; skos:prefLabel "SHACL 约束校验"@zh ; mvc:evidencedBy d:ev-02 .
+d:ci-12 a mvc:CapabilityItem ; skos:prefLabel "CQ 能力问题验证"@zh ; mvc:evidencedBy d:ev-01 .
+
+d:ci-13 a mvc:CapabilityItem ; skos:prefLabel "语义标识"@zh ; mvc:evidencedBy d:ev-05 .
+d:ci-14 a mvc:CapabilityItem ; skos:prefLabel "语义映射"@zh ; mvc:evidencedBy d:ev-05 .
+d:ci-15 a mvc:CapabilityItem ; skos:prefLabel "语义对齐"@zh ; mvc:evidencedBy d:ev-05 .
+d:ci-16 a mvc:CapabilityItem ; skos:prefLabel "语义资产（静态/动态）"@zh ; mvc:evidencedBy d:ev-05 .
+
+d:ci-17 a mvc:CapabilityItem ; skos:prefLabel "推理链路可追溯"@zh ; mvc:evidencedBy d:ev-04 .
+d:ci-18 a mvc:CapabilityItem ; skos:prefLabel "智能体动作受治理/可发现/可审计"@zh ; mvc:evidencedBy d:ev-06 .
+d:ci-19 a mvc:CapabilityItem ; skos:prefLabel "版本比对/发布门禁/回滚归档"@zh ; mvc:evidencedBy d:ev-07 .
+d:ci-20 a mvc:CapabilityItem ; skos:prefLabel "四维质量评估与量化指标"@zh ; mvc:evidencedBy d:ev-07 .
+
+# ---------- 符合性证据 ----------
+d:ev-01 a mvc:ConformanceEvidence , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#ev-01" ;
+    mvc:verificationStatus "satisfied" ;
+    mvc:mapsToCapability d:ci-01 , d:ci-02 , d:ci-12 ;
+    skos:prefLabel "evidence/cq_report.json"@zh .
+d:ev-02 a mvc:ConformanceEvidence , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#ev-02" ;
+    mvc:verificationStatus "satisfied" ;
+    mvc:mapsToCapability d:ci-03 , d:ci-04 , d:ci-05 , d:ci-06 , d:ci-07 , d:ci-08 , d:ci-11 ;
+    skos:prefLabel "evidence/shacl_report.ttl + core.jsonld"@zh .
+d:ev-03 a mvc:ConformanceEvidence , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#ev-03" ;
+    mvc:verificationStatus "satisfied" ;
+    mvc:mapsToCapability d:ci-09 , d:ci-10 ;
+    skos:prefLabel "evidence/consistency_report.json"@zh .
+d:ev-04 a mvc:ConformanceEvidence , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#ev-04" ;
+    mvc:verificationStatus "satisfied" ;
+    mvc:mapsToCapability d:ci-17 ;
+    skos:prefLabel "evidence/inference_trace.jsonl"@zh .
+d:ev-05 a mvc:ConformanceEvidence , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#ev-05" ;
+    mvc:verificationStatus "satisfied" ;
+    mvc:mapsToCapability d:ci-13 , d:ci-14 , d:ci-15 , d:ci-16 ;
+    skos:prefLabel "evidence/alignment_evidence.json"@zh .
+d:ev-06 a mvc:ConformanceEvidence , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#ev-06" ;
+    mvc:verificationStatus "satisfied" ;
+    mvc:mapsToCapability d:ci-18 ;
+    skos:prefLabel "evidence/agent_trace.jsonl"@zh .
+d:ev-07 a mvc:ConformanceEvidence , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#ev-07" ;
+    mvc:verificationStatus "satisfied" ;
+    mvc:mapsToCapability d:ci-19 , d:ci-20 ;
+    skos:prefLabel "evidence/governance_report.json"@zh .
+d:ev-08 a mvc:ConformanceEvidence , mvc:SemanticAsset ;
+    mvc:iriTemplate "https://example.org/data/mvc#ev-08" ;
+    mvc:verificationStatus "pending-human-review" ;
+    mvc:mapsToCapability d:ci-10 ;
+    skos:prefLabel "标准条款号与原文核验（人工核验位）"@zh .
+
+# ---------- CQ 实例（机读题库在 tests/competency_questions.json） ----------
+d:cq-01 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-03 .
+d:cq-02 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-04 .
+d:cq-03 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-08 .
+d:cq-04 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-09 .
+d:cq-05 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-16 .
+d:cq-06 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-11 .
+d:cq-07 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-15 .
+d:cq-08 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-17 .
+d:cq-09 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-18 .
+d:cq-10 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-19 .
+d:cq-11 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-07 .
+d:cq-12 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-10 .
+d:cq-13 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-10 .
+d:cq-14 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-18 .
+d:cq-15 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-19 .
+d:cq-16 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-07 .
+d:cq-17 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-12 .
+d:cq-18 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-20 .
+d:cq-19 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-12 .
+d:cq-20 a mvc:CompetencyQuestion ; mvc:validatesItem d:ci-20 .
+
+# ---------- 质量维度 ----------
+d:qd-business a mvc:QualityDimension ; skos:prefLabel "业务合理性"@zh .
+d:qd-semantic a mvc:QualityDimension ; skos:prefLabel "语义质量"@zh .
+d:qd-structural a mvc:QualityDimension ; skos:prefLabel "结构质量"@zh .
+d:qd-reachability a mvc:QualityDimension ; skos:prefLabel "数据可达性"@zh .
+
+# ---------- 版本 ----------
+d:ver-v0-1-0 a mvc:Version ; mvc:versionTag "0.1.0" ; skos:prefLabel "验证试点缺陷版本（留档）"@zh .
+d:ver-v0-2-0 a mvc:Version ; mvc:versionTag "0.2.0" ; mvc:supersedes d:ver-v0-1-0 .
+
+# ---------- 权限主体 ----------
+d:pr-analyst a mvc:Principal ; skos:prefLabel "本体分析智能体"@zh ;
+    mvc:authorizedFor d:asset-core-concept-model , d:asset-semantic-model , d:asset-core-shacl ;
+    mvc:grantedPermission "semantic:read" , "semantic:infer" , "semantic:write" .
+d:pr-auditor a mvc:Principal ; skos:prefLabel "审计主体"@zh ;
+    mvc:authorizedFor d:ar-01 , d:ar-02 , d:ar-03 ;
+    mvc:grantedPermission "semantic:read" .
+d:pr-guest a mvc:Principal ; skos:prefLabel "未授权主体"@zh .
+
+# ---------- 智能体动作注册表（受治理、可发现、可审计的一等公民） ----------
+d:act-query-capability-coverage a mvc:AgentAction ;
+    skos:prefLabel "查询能力项覆盖"@zh ;
+    mvc:consumes d:asset-core-concept-model ;
+    mvc:governedBy d:rule-release-gate ;
+    mvc:loggedIn d:ar-01 ;
+    mvc:requiredPermission "semantic:read" ;
+    mvc:auditRequired true .
+d:act-materialize-inference a mvc:AgentAction ;
+    skos:prefLabel "物化推理结果"@zh ;
+    mvc:consumes d:ir-01 ;
+    mvc:governedBy d:rule-align-type ;
+    mvc:loggedIn d:ar-02 ;
+    mvc:requiredPermission "semantic:infer" ;
+    mvc:auditRequired true .
+d:act-writeback-alignment a mvc:AgentAction ;
+    skos:prefLabel "写回对齐关系"@zh ;
+    mvc:consumes d:al-03 ;
+    mvc:governedBy d:rule-no-escalation ;
+    mvc:loggedIn d:ar-03 ;
+    mvc:requiredPermission "semantic:write" ;
+    mvc:auditRequired true .

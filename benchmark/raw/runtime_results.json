@@ -1,0 +1,28 @@
+{
+  "runtimes": [
+    {
+      "name": "QueryOnly",
+      "phases": [
+        "DISCOVER",
+        "QUERY"
+      ],
+      "steps": 2,
+      "query_rows": 20,
+      "writeback_triples": 0,
+      "elapsed_ms": 11.13
+    },
+    {
+      "name": "Full",
+      "phases": [
+        "QUERY",
+        "REASON",
+        "ACT"
+      ],
+      "steps": 6,
+      "query_rows": 20,
+      "writeback_triples": 11,
+      "elapsed_ms": 252.84
+    }
+  ],
+  "note": "两种均为本工程内运行时配置，非第三方 Agent 框架"
+}

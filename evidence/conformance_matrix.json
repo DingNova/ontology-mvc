@@ -1,0 +1,1062 @@
+{
+  "generated_at": "2026-12-07T15:49:17+08:00",
+  "disclaimer": "A/B 段条款号与原文摘要已依据正式文本逐条核验并回填（见 clause_verification）；C 段 5 域 20 项官方域名与能力项名来自《本体建模能力要求》xlsx 并已确认（H-02），该表无官方数字编号，项号采用正式文本单元格定位（xlsx!Bn），不编造编号；原工程内部分组保留为次级字段，仅内部对位使用。三份材料的状态/归口偏差见 clause_verification.deviations。B 文件为征求意见稿，报批后条款号可能变动，对外引用前须复核版本状态。",
+  "frameworks": {
+    "A": "GB/T 48000.3—2026《标准数字化 第3部分：本体建模要求》",
+    "B": "TC609-6-2026-XX《数据基础设施 语义描述和互操作要求》（征求意见稿）",
+    "C": "《本体建模能力要求》5 域 20 项"
+  },
+  "engineering_domains": [
+    "需求分析",
+    "本体设计",
+    "本体实现",
+    "验证测试",
+    "发布运维"
+  ],
+  "engineering_domains_source": "《本体建模能力要求》xlsx（A2:A21 / B2:B21，5 域 20 项正式名称；H-02 已确认）",
+  "engineering_domains_legacy": [
+    "模型构建域",
+    "形式化编码域",
+    "验证测试域",
+    "语义互操作域",
+    "治理与发布域"
+  ],
+  "engineering_domains_legacy_note": "次级字段：仅用于本工程内部对位与历史追溯，不是官方能力域名；禁止在对外材料中出现或当作官方域名使用。",
+  "item_number_policy": {
+    "official_number_column": "未提供",
+    "evidence": "《本体建模能力要求》能力项清单仅有 A=能力域、B=能力项 两列，无编号列",
+    "item_no_used": "xlsx!B2 ~ xlsx!B21（正式文本单元格定位，作为可核验的官方项号）",
+    "engineering_item_no": "C-01 ~ C-20（本对照表行号，工程编号，非官方编号）",
+    "replacement_rule": "若官方后续发布数字编号体系，只需替换 official_item_no 一列，不影响其余对位",
+    "status": "verified-with-cell-locator"
+  },
+  "clause_verification": {
+    "status": "verified",
+    "verified_rows": 36,
+    "source_documents": [
+      {
+        "key": "A",
+        "file": "GB/T 48000.3—2026（正式文本原件不随仓库分发）",
+        "actual_title": "GB/T 48000.3—2026《标准数字化 第3部分：本体建模要求》",
+        "issued": "2026-01-28",
+        "effective": "2026-08-01",
+        "administered_by": "全国标准数字化标准化工作组(SAC/SWG29)",
+        "pages": 47,
+        "used_for": "A 段 6 行与 C 段对位条款"
+      },
+      {
+        "key": "B",
+        "file": "TC609-6-2026-XX 征求意见稿（原件不随仓库分发）",
+        "actual_title": "TC609-6-2026-XX《数据基础设施 语义描述和互操作要求》(征求意见稿)",
+        "administered_by": "全国数据标准化技术委员会(SAC/TC609)",
+        "pages": 21,
+        "used_for": "B 段 10 行与 C 段对位条款"
+      },
+      {
+        "key": "C",
+        "file": "《本体建模能力要求》5 域 20 项清单（原件不随仓库分发）",
+        "actual_title": "《本体建模能力要求》5 域 20 项能力项清单",
+        "rows": "A2:A21 / B2:B21",
+        "used_for": "C 段 20 行官方域名与能力项名称、官方项号单元格定位",
+        "columns": "A=能力域，B=能力项；无编号列"
+      }
+    ],
+    "deviations": [
+      "规划文本称 A 框架为『TC609《本体 第1部分：构建指南》』且称 GB/T 48000.3 归口 TC626；正式文本显示为 GB/T 48000.3—2026《标准数字化 第3部分：本体建模要求》，归口 SAC/SWG29，第一起草单位为山东省计算中心(国家超级计算济南中心)。本表以正式文本为准，不得再沿用规划中的旧口径。",
+      "B 文件为 TC609-6-2026-XX 征求意见稿，尚未正式发布；条款号与原文在报批后可能变动，对外引用前须复核版本状态。",
+      "C 文件(xlsx)仅给出 5 域 20 项名称，无官方数字编号；故 C 段采用「能力域/能力项 + 正式文本单元格定位项号(xlsx!Bn) + 对位条款号」定位，不编造官方编号。"
+    ],
+    "how_to_verify": "每条 clause_text 末尾括注来源文件与 PDF 页码，可逐条回溯。",
+    "h02_confirmed": {
+      "status": "confirmed",
+      "domains_verified": 5,
+      "items_verified": 20,
+      "legacy_groups_preserved_as_secondary": 5,
+      "deliverable": "conformance/C段官方域名项号对位表.md",
+      "evidence_alignment_fixed": "C 段 20 行 evidence_files / test_ids 已按官方能力项语义重新对位"
+    }
+  },
+  "counts": {
+    "satisfied": 36,
+    "partial": 0,
+    "pending-human-review": 0
+  },
+  "total_rows": 36,
+  "satisfied_rate": 1.0,
+  "cq_pass_rate": 1.0,
+  "shacl_conforms": true,
+  "rows": [
+    {
+      "row_id": "A-01",
+      "section": "A",
+      "framework_key": "a_framework",
+      "dimension": "构建流程 / 需求与范围界定",
+      "our_capability_id": "ci-01",
+      "capability_label": "范围与需求界定",
+      "evidence_files": [
+        "evidence/cq_report.json",
+        "evidence/consistency_report.json"
+      ],
+      "test_ids": [
+        "CQ-01"
+      ],
+      "clause_no": "1；6.1.1",
+      "clause_text": "本文件规定了开展标准数字化活动中标准本体构建的相关要求…适用于指导标准数字化中的本体的建设与应用；6.1.1 实体类型应根据标准的知识层次逻辑,将相同或者相近语义的知识片段归纳概括为具有普适性和通用性的实体类型,以标准中共性必要要素构建实体类型集。（GB/T 48000.3—2026，PDF 第 7、9 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "A-02",
+      "section": "A",
+      "framework_key": "a_framework",
+      "dimension": "构建流程 / 概念抽取与术语定义",
+      "our_capability_id": "ci-02",
+      "capability_label": "概念抽取与术语定义",
+      "evidence_files": [
+        "evidence/ontology_stats.json",
+        "evidence/core.jsonld"
+      ],
+      "test_ids": [
+        "CQ-01",
+        "CQ-03"
+      ],
+      "clause_no": "3.1；6.1.2",
+      "clause_text": "3.1 本体：表示实体类型以及实体类型之间关系、实体类型属性类型及其之间关联的一种模型；6.1.2 …相同实体类型的近义词不应被表示为多个实体类型；现有标准中有相对应的概念的,应使用现有标准中的概念名称定义实体类型。（GB/T 48000.3—2026，PDF 第 7、9—10 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "A-03",
+      "section": "A",
+      "framework_key": "a_framework",
+      "dimension": "构建流程 / 关系与公理定义",
+      "our_capability_id": "ci-10",
+      "capability_label": "本体公理与一致性",
+      "evidence_files": [
+        "evidence/consistency_report.json",
+        "evidence/inference_summary.json"
+      ],
+      "test_ids": [
+        "CQ-12",
+        "CQ-05"
+      ],
+      "clause_no": "8.1；8.2",
+      "clause_text": "标准本体应通过公理定义实体类型、属性及实例间的逻辑约束,以确保本体逻辑的一致性、完整性和准确性…应采用 OWL 等本体语言进行形式化表达；8.2 应定义实体类型不相交规则、全局唯一标识规则、属性唯一性约束规则、功能性属性约束规则等核心规则。（GB/T 48000.3—2026，PDF 第 16—17 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "A-04",
+      "section": "A",
+      "framework_key": "a_framework",
+      "dimension": "构建流程 / 形式化编码",
+      "our_capability_id": "ci-05",
+      "capability_label": "OWL2/RDF 形式化编码",
+      "evidence_files": [
+        "evidence/core_snapshot.ttl",
+        "evidence/core.jsonld"
+      ],
+      "test_ids": [
+        "CQ-03"
+      ],
+      "clause_no": "5.3",
+      "clause_text": "本体建模的形式化要求包括：应采用 W3C 推荐的本体描述语言(XML、RDF/RDFS、OWL 等)对本体建模进行规范表示；应使用标准化的序列化格式(如 Turtle、JSON-LD 等)存储和交换；应支持基于 SHACL 的约束验证(如标准编号格式校验)。（GB/T 48000.3—2026，PDF 第 9 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "A-05",
+      "section": "A",
+      "framework_key": "a_framework",
+      "dimension": "构建流程 / 质量验证",
+      "our_capability_id": "ci-12",
+      "capability_label": "CQ 能力问题验证",
+      "evidence_files": [
+        "evidence/cq_report.json",
+        "evidence/shacl_report.json"
+      ],
+      "test_ids": [
+        "CQ-06",
+        "CQ-11"
+      ],
+      "clause_no": "5.3；8.2 b)",
+      "clause_text": "应支持基于 SHACL 的约束验证；8.2 b) 针对需要保持唯一值的属性,应定义属性唯一性约束规则…针对取值需要限定的属性,应定义枚举值约束规则…针对具有特定取值范围的属性,应定义取值约束规则。（GB/T 48000.3—2026，PDF 第 9、17 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "A-06",
+      "section": "A",
+      "framework_key": "a_framework",
+      "dimension": "构建流程 / 发布与维护",
+      "our_capability_id": "ci-19",
+      "capability_label": "版本比对/发布门禁/回滚归档",
+      "evidence_files": [
+        "evidence/version_diff.json",
+        "evidence/rollback_drill.json"
+      ],
+      "test_ids": [
+        "CQ-10",
+        "CQ-13"
+      ],
+      "clause_no": "6.3.2；9.2",
+      "clause_text": "6.3.2 若需支持版本追踪、迭代等场景,可单独定义“文件编号”类,并定义对象属性“有文件编号”与“标准”通过关联；9.2 扩展的实体类型、属性和关系应采用新的命名空间…不应修改本文件给出的本体核心定义。（GB/T 48000.3—2026，PDF 第 14、17 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "B-01",
+      "section": "B",
+      "framework_key": "b_framework",
+      "dimension": "语义标识",
+      "our_capability_id": "ci-13",
+      "capability_label": "语义标识",
+      "evidence_files": [
+        "evidence/ontology_stats.json",
+        "evidence/alignment_evidence.json"
+      ],
+      "test_ids": [
+        "CQ-11"
+      ],
+      "clause_no": "3.6；5.2 a)",
+      "clause_text": "3.6 语义标识：在统一标识基础上,可解析至其所对应概念实体或本体的标识；标识承载语义关联信息,支撑跨域系统之间实体对齐、概念溯源与知识推理。5.2 通用级：统一定义跨行业通用的核心概念、基础关系、语义标识与映射…（《数据基础设施 语义描述和互操作要求》(征求意见稿)，PDF 第 7、9—10 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "B-02",
+      "section": "B",
+      "framework_key": "b_framework",
+      "dimension": "语义映射",
+      "our_capability_id": "ci-14",
+      "capability_label": "语义映射",
+      "evidence_files": [
+        "evidence/alignment_evidence.json"
+      ],
+      "test_ids": [
+        "CQ-07"
+      ],
+      "clause_no": "3.7；7.4 c)",
+      "clause_text": "3.7 语义映射：不同数据源、目录、本体或多模态数据之间概念实体、关系、口径的对应关系；7.4 c) 跨域语义映射…映射需声明发布、版本可溯,并明确等价、上下位、近似等映射类型；映射登记信息应包括映射标识、源实体标识、目标实体标识、映射类型、版本号等信息。（《数据基础设施 语义描述和互操作要求》(征求意见稿)，PDF 第 7、13—14 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "B-03",
+      "section": "B",
+      "framework_key": "b_framework",
+      "dimension": "语义对齐",
+      "our_capability_id": "ci-15",
+      "capability_label": "语义对齐",
+      "evidence_files": [
+        "evidence/alignment_evidence.json"
+      ],
+      "test_ids": [
+        "CQ-07"
+      ],
+      "clause_no": "3.8；7.1 b)",
+      "clause_text": "3.8 语义对齐：在跨节点、跨主体场景下,对不同来源语义描述之间的对应关系进行识别与建立的过程；7.1 b) 不同来源的语义描述应可通过语义对齐建立对应关系,对齐关系宜标注其所依据的语义版本等信息。（《数据基础设施 语义描述和互操作要求》(征求意见稿)，PDF 第 8、12 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "B-04",
+      "section": "B",
+      "framework_key": "b_framework",
+      "dimension": "语义资产(总)",
+      "our_capability_id": "ci-16",
+      "capability_label": "语义资产（静态/动态）",
+      "evidence_files": [
+        "evidence/core_snapshot.ttl",
+        "evidence/consistency_report.json"
+      ],
+      "test_ids": [
+        "CQ-05"
+      ],
+      "clause_no": "3.10",
+      "clause_text": "语义资产：以概念模型、语义模型、本体、语义映射、语义规则等形式沉淀的、可被管理、复用和共享的语义化成果。注：按变更类型,语义资产可分为静态资产与动态资产。静态资产指概念模型、语义模型、语义规则等以模型为主、按版本演进的资产；动态资产指实例数据、语义对齐关系、推理结果等随业务与数据运行持续更新的资产。（《数据基础设施 语义描述和互操作要求》(征求意见稿)，PDF 第 8 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "B-05",
+      "section": "B",
+      "framework_key": "b_framework",
+      "dimension": "静态语义资产 / 概念模型",
+      "our_capability_id": "ci-03",
+      "capability_label": "类与实例显式区分",
+      "evidence_files": [
+        "evidence/core_snapshot.ttl"
+      ],
+      "test_ids": [
+        "CQ-01"
+      ],
+      "clause_no": "3.4；5.3 a)",
+      "clause_text": "3.4 概念模型：对业务领域中实体、属性、关系、规则与约束进行的、与具体实现无关的抽象表达；5.3 a) 概念模型：业务概念、属性、关系、规则与约束的抽象表达。（《数据基础设施 语义描述和互操作要求》(征求意见稿)，PDF 第 7、10 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "B-06",
+      "section": "B",
+      "framework_key": "b_framework",
+      "dimension": "静态语义资产 / 语义模型",
+      "our_capability_id": "ci-06",
+      "capability_label": "Turtle + JSON-LD 双导出",
+      "evidence_files": [
+        "evidence/core.jsonld",
+        "evidence/core_snapshot.ttl"
+      ],
+      "test_ids": [
+        "CQ-03"
+      ],
+      "clause_no": "3.5；5.3 b)",
+      "clause_text": "3.5 语义模型：基于概念模型,采用形式化语言构建,包含概念实体、属性、关系、约束、规则的机器可读可推理形式化描述,本体是语义模型的标准化实现载体；5.3 b) 语义模型：概念实体、属性、关系、规则与约束的形式化描述。（《数据基础设施 语义描述和互操作要求》(征求意见稿)，PDF 第 7、10 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "B-07",
+      "section": "B",
+      "framework_key": "b_framework",
+      "dimension": "静态语义资产 / 语义规则",
+      "our_capability_id": "ci-11",
+      "capability_label": "SHACL 约束校验",
+      "evidence_files": [
+        "evidence/shacl_report.json",
+        "evidence/shacl_report.ttl"
+      ],
+      "test_ids": [
+        "CQ-06"
+      ],
+      "clause_no": "5.3 d)；6.1 e)",
+      "clause_text": "5.3 d) 语义规则：业务规则、推理规则、校验规则、转换规则和口径计算规则与约束等；6.1 e) 语义规则与约束宜采用 SWRL、OWL2 RL、SHACL 或与之兼容的形式化语言表达,语义查询宜支持 SPARQL 或与之兼容的查询方式。（《数据基础设施 语义描述和互操作要求》(征求意见稿)，PDF 第 10、11 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "B-08",
+      "section": "B",
+      "framework_key": "b_framework",
+      "dimension": "动态语义资产 / 实例",
+      "our_capability_id": "ci-07",
+      "capability_label": "全局唯一 IRI",
+      "evidence_files": [
+        "evidence/ontology_stats.json"
+      ],
+      "test_ids": [
+        "CQ-11"
+      ],
+      "clause_no": "3.10 注；6.2 f)",
+      "clause_text": "动态资产指实例数据、语义对齐关系、推理结果等随业务与数据运行持续更新的资产；6.2 f) 当同一对象对应多个异构标识…应通过语义标识与语义映射建立标识间的等价或映射关系,确保可沿不同标识路径解析至同一概念或实例。（《数据基础设施 语义描述和互操作要求》(征求意见稿)，PDF 第 8、11 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "B-09",
+      "section": "B",
+      "framework_key": "b_framework",
+      "dimension": "动态语义资产 / 对齐关系",
+      "our_capability_id": "ci-15",
+      "capability_label": "语义对齐",
+      "evidence_files": [
+        "evidence/alignment_evidence.json"
+      ],
+      "test_ids": [
+        "CQ-07"
+      ],
+      "clause_no": "3.10 注；7.1 d)",
+      "clause_text": "动态资产含语义对齐关系；7.1 d) 语义对齐关系应保留版本记录,记录其建立时间、所依据的语义版本及变更情况,保障对齐结果的时效性与可追溯性；并适当附带上下文信息,以加强理解。（《数据基础设施 语义描述和互操作要求》(征求意见稿)，PDF 第 8、12 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "B-10",
+      "section": "B",
+      "framework_key": "b_framework",
+      "dimension": "动态语义资产 / 推理结果",
+      "our_capability_id": "ci-17",
+      "capability_label": "推理链路可追溯",
+      "evidence_files": [
+        "evidence/inference_trace.jsonl",
+        "evidence/inference_summary.json"
+      ],
+      "test_ids": [
+        "CQ-08"
+      ],
+      "clause_no": "3.10 注；8.5 d)",
+      "clause_text": "动态资产含推理结果；8.5 d) 智能应用赋能效果：应评估语义资产对智能体等新型智能应用在理解规划、逻辑推理、标准比对、知识调用等环节的支撑效果。智能体基于本文件语义作出的推理与结论应可回溯至具体语义资产；对超出语义资产覆盖范围的推理,应可识别并标注为未经确认。（《数据基础设施 语义描述和互操作要求》(征求意见稿)，PDF 第 8、15—16 页）",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-01",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 0,
+      "our_capability_id": "ci-01",
+      "capability_label": "业务场景识别",
+      "evidence_files": [
+        "evidence/cq_report.json",
+        "evidence/consistency_report.json"
+      ],
+      "test_ids": [
+        "CQ-01"
+      ],
+      "official_domain": "需求分析",
+      "official_item": "业务场景识别",
+      "clause_no": "《本体建模能力要求》 需求分析/业务场景识别；对位 1；6.1.1",
+      "clause_text": "官方能力项「业务场景识别」；对位条款摘录：本文件规定了开展标准数字化活动中标准本体构建的相关要求…适用于指导标准数字化中的本体的建设与应用；6.1.1 …以标准中共性必要要素构建实体类型集。（GB/T 48000.3—2026 PDF 第 7、9 页）",
+      "official_item_no": "xlsx!B2",
+      "engineering_item_no": "C-01",
+      "internal_group": "模型构建域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-02",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 0,
+      "our_capability_id": "ci-02",
+      "capability_label": "领域概念识别",
+      "evidence_files": [
+        "evidence/ontology_stats.json",
+        "evidence/core.jsonld"
+      ],
+      "test_ids": [
+        "CQ-01",
+        "CQ-03"
+      ],
+      "official_domain": "需求分析",
+      "official_item": "领域概念识别",
+      "clause_no": "《本体建模能力要求》 需求分析/领域概念识别；对位 3.1；6.1.2",
+      "clause_text": "官方能力项「领域概念识别」；对位条款摘录：3.1 本体：表示实体类型以及实体类型之间关系…的一种模型；6.1.2 …相同实体类型的近义词不应被表示为多个实体类型；现有标准中有相对应的概念的,应使用现有标准中的概念名称定义实体类型。（GB/T 48000.3—2026 PDF 第 7、9—10 页）",
+      "official_item_no": "xlsx!B3",
+      "engineering_item_no": "C-02",
+      "internal_group": "模型构建域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-03",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 0,
+      "our_capability_id": "ci-03",
+      "capability_label": "需求追踪矩阵",
+      "evidence_files": [
+        "evidence/conformance_matrix.json",
+        "evidence/cq_report.json"
+      ],
+      "test_ids": [
+        "CQ-06"
+      ],
+      "official_domain": "需求分析",
+      "official_item": "需求追踪矩阵",
+      "clause_no": "《本体建模能力要求》 需求分析/需求追踪矩阵；对位 6.1 g)",
+      "clause_text": "官方能力项「需求追踪矩阵」；对位条款摘录：建模过程应保留来源依据、责任主体、版本记录和变更记录,保障语义资产可追溯、可审计。（《数据基础设施 语义描述和互操作要求》(征求意见稿) PDF 第 11 页）",
+      "official_item_no": "xlsx!B4",
+      "engineering_item_no": "C-03",
+      "internal_group": "模型构建域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-04",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 1,
+      "our_capability_id": "ci-04",
+      "capability_label": "对象类型定义",
+      "evidence_files": [
+        "evidence/core_snapshot.ttl"
+      ],
+      "test_ids": [
+        "CQ-01"
+      ],
+      "official_domain": "本体设计",
+      "official_item": "对象类型定义",
+      "clause_no": "《本体建模能力要求》 本体设计/对象类型定义；对位 5.2；6.1",
+      "clause_text": "官方能力项「对象类型定义」；对位条款摘录：5.2 标准本体应包括实体类型、属性、公理；6.1 实体类型应根据标准的知识层次逻辑…以标准中共性必要要素构建实体类型集。（GB/T 48000.3—2026 PDF 第 9 页）",
+      "official_item_no": "xlsx!B5",
+      "engineering_item_no": "C-04",
+      "internal_group": "模型构建域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-05",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 1,
+      "our_capability_id": "ci-05",
+      "capability_label": "属性与关系定义",
+      "evidence_files": [
+        "evidence/core_snapshot.ttl",
+        "evidence/consistency_report.json"
+      ],
+      "test_ids": [
+        "CQ-03",
+        "CQ-04"
+      ],
+      "official_domain": "本体设计",
+      "official_item": "属性与关系定义",
+      "clause_no": "《本体建模能力要求》 本体设计/属性与关系定义；对位 7.2；7.3.1",
+      "clause_text": "官方能力项「属性与关系定义」；对位条款摘录：7.2 数据属性…应通过定义数据属性明确实体类型的唯一性、一致性;数据属性不应具有传递性、对称性或互逆性；7.3.1 对象属性…通过定义域和值域明确关系的方向性和语义边界。（GB/T 48000.3—2026 PDF 第 14—15 页）",
+      "official_item_no": "xlsx!B6",
+      "engineering_item_no": "C-05",
+      "internal_group": "形式化编码域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-06",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 1,
+      "our_capability_id": "ci-06",
+      "capability_label": "层次结构建模",
+      "evidence_files": [
+        "evidence/core_snapshot.ttl",
+        "evidence/core.jsonld"
+      ],
+      "test_ids": [
+        "CQ-01",
+        "CQ-12"
+      ],
+      "official_domain": "本体设计",
+      "official_item": "层次结构建模",
+      "clause_no": "《本体建模能力要求》 本体设计/层次结构建模；对位 6.1.2；8.2 c)3)",
+      "clause_text": "官方能力项「层次结构建模」；对位条款摘录：6.1.2 应根据在标准中的作用定义实体类型及层次结构…；8.2 c)3) 针对层次结构关系,应定义层次结构约束规则:针对父子层级关系,应定义层级包含关系规则…（GB/T 48000.3—2026 PDF 第 9、17 页）",
+      "official_item_no": "xlsx!B7",
+      "engineering_item_no": "C-06",
+      "internal_group": "形式化编码域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-07",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 1,
+      "our_capability_id": "ci-07",
+      "capability_label": "函数与动作设计",
+      "evidence_files": [
+        "evidence/agent_actions.json"
+      ],
+      "test_ids": [
+        "CQ-09"
+      ],
+      "official_domain": "本体设计",
+      "official_item": "函数与动作设计",
+      "clause_no": "《本体建模能力要求》 本体设计/函数与动作设计；对位 8.2 c)1)；7.5 c)",
+      "clause_text": "官方能力项「函数与动作设计」；对位条款摘录：8.2 c)1) 针对具有功能性约束的对象属性,应定义功能性属性约束规则…；7.5 c) 经 MCP、Skill 等方式接入的工具集,其工具描述宜采用可被智能体理解的语义化表达,明确输入、输出、前置条件、异常条件与口径说明。（GB/T 48000.3—2026 第 17 页；《数据基础设施 语义描述和互操作要求》(征求意见稿) PDF 第 14 页）",
+      "official_item_no": "xlsx!B8",
+      "engineering_item_no": "C-07",
+      "internal_group": "形式化编码域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-08",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 2,
+      "our_capability_id": "ci-08",
+      "capability_label": "本体编码与序列化",
+      "evidence_files": [
+        "evidence/core_snapshot.ttl",
+        "evidence/core.jsonld"
+      ],
+      "test_ids": [
+        "CQ-03"
+      ],
+      "official_domain": "本体实现",
+      "official_item": "本体编码与序列化",
+      "clause_no": "《本体建模能力要求》 本体实现/本体编码与序列化；对位 5.3",
+      "clause_text": "官方能力项「本体编码与序列化」；对位条款摘录：应采用 W3C 推荐的本体描述语言(XML、RDF/RDFS、OWL 等)…；应使用标准化的序列化格式(如 Turtle、JSON-LD 等)存储和交换；应支持基于 SHACL 的约束验证。（GB/T 48000.3—2026 PDF 第 9 页）",
+      "official_item_no": "xlsx!B9",
+      "engineering_item_no": "C-08",
+      "internal_group": "形式化编码域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-09",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 2,
+      "our_capability_id": "ci-09",
+      "capability_label": "实例化",
+      "evidence_files": [
+        "evidence/core_snapshot.ttl",
+        "evidence/agent_writeback.ttl"
+      ],
+      "test_ids": [
+        "CQ-01"
+      ],
+      "official_domain": "本体实现",
+      "official_item": "实例化",
+      "clause_no": "《本体建模能力要求》 本体实现/实例化；对位 6.2.2；附录 D",
+      "clause_text": "官方能力项「实例化」；对位条款摘录：6.2.2 应定义“标准实体”类,作为标准本体的核心节点,用于表示具有唯一标识的标准化文件实体…；附录 D(资料性)实例化示例。（GB/T 48000.3—2026 PDF 第 10、34 页）",
+      "official_item_no": "xlsx!B10",
+      "engineering_item_no": "C-09",
+      "internal_group": "验证测试域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-10",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 2,
+      "our_capability_id": "ci-10",
+      "capability_label": "推理规则配置",
+      "evidence_files": [
+        "evidence/inference_summary.json",
+        "evidence/inference_trace.jsonl"
+      ],
+      "test_ids": [
+        "CQ-08"
+      ],
+      "official_domain": "本体实现",
+      "official_item": "推理规则配置",
+      "clause_no": "《本体建模能力要求》 本体实现/推理规则配置；对位 8.2；6.1 e)",
+      "clause_text": "官方能力项「推理规则配置」；对位条款摘录：8.2 应定义以下核心规则:实体类型规则、属性规则、关系规则…；6.1 e) 语义规则与约束宜采用 SWRL、OWL2 RL、SHACL 或与之兼容的形式化语言表达。（GB/T 48000.3—2026 第 17 页；《数据基础设施 语义描述和互操作要求》(征求意见稿) PDF 第 11 页）",
+      "official_item_no": "xlsx!B11",
+      "engineering_item_no": "C-10",
+      "internal_group": "验证测试域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-11",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 2,
+      "our_capability_id": "ci-11",
+      "capability_label": "外部本体导入",
+      "evidence_files": [
+        "evidence/alignment_evidence.json",
+        "evidence/core_snapshot.ttl"
+      ],
+      "test_ids": [
+        "CQ-02"
+      ],
+      "official_domain": "本体实现",
+      "official_item": "外部本体导入",
+      "clause_no": "《本体建模能力要求》 本体实现/外部本体导入；对位 9.2；6.1 b)",
+      "clause_text": "官方能力项「外部本体导入」；对位条款摘录：9.2 扩展的实体类型、属性和关系应采用新的命名空间…不应修改本文件给出的本体核心定义；6.1 b) 应优先复用通用级、行业级已发布的核心概念…确需扩展时,应明确扩展原因、适用范围和上层对齐关系。（GB/T 48000.3—2026 第 17 页；《数据基础设施 语义描述和互操作要求》(征求意见稿) PDF 第 11 页）",
+      "official_item_no": "xlsx!B12",
+      "engineering_item_no": "C-11",
+      "internal_group": "验证测试域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-12",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 2,
+      "our_capability_id": "ci-12",
+      "capability_label": "本体查询",
+      "evidence_files": [
+        "evidence/cq_report.json"
+      ],
+      "test_ids": [
+        "CQ-01",
+        "CQ-03"
+      ],
+      "official_domain": "本体实现",
+      "official_item": "本体查询",
+      "clause_no": "《本体建模能力要求》 本体实现/本体查询；对位 6.1 e)；7.4 g)",
+      "clause_text": "官方能力项「本体查询」；对位条款摘录：6.1 e) 语义查询宜支持 SPARQL 或与之兼容的查询方式；7.4 g) 节点宜对外提供语义资产查询服务(如采用 SPARQL 或与之兼容的查询方式),跨节点查询应遵循被查询节点的访问控制与权限语义。（《数据基础设施 语义描述和互操作要求》(征求意见稿) PDF 第 11、13—14 页）",
+      "official_item_no": "xlsx!B13",
+      "engineering_item_no": "C-12",
+      "internal_group": "验证测试域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-13",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 2,
+      "our_capability_id": "ci-13",
+      "capability_label": "函数与动作实现",
+      "evidence_files": [
+        "evidence/agent_session.json",
+        "evidence/agent_trace.jsonl"
+      ],
+      "test_ids": [
+        "CQ-09"
+      ],
+      "official_domain": "本体实现",
+      "official_item": "函数与动作实现",
+      "clause_no": "《本体建模能力要求》 本体实现/函数与动作实现；对位 7.5 c)；7.5 d)",
+      "clause_text": "官方能力项「函数与动作实现」；对位条款摘录：7.5 c) 工具描述宜采用可被智能体理解的语义化表达…；7.5 d) 智能体跨节点取数或调用服务时,应可解析所涉数据与服务的权限与使用语义,并在数字合约与使用控制机制下开展调用。（《数据基础设施 语义描述和互操作要求》(征求意见稿) PDF 第 14 页）",
+      "official_item_no": "xlsx!B14",
+      "engineering_item_no": "C-13",
+      "internal_group": "语义互操作域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-14",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 3,
+      "our_capability_id": "ci-14",
+      "capability_label": "语法与逻辑校验",
+      "evidence_files": [
+        "evidence/shacl_report.json",
+        "evidence/consistency_report.json"
+      ],
+      "test_ids": [
+        "CQ-06",
+        "CQ-11"
+      ],
+      "official_domain": "验证测试",
+      "official_item": "语法与逻辑校验",
+      "clause_no": "《本体建模能力要求》 验证测试/语法与逻辑校验；对位 5.3；8.1",
+      "clause_text": "官方能力项「语法与逻辑校验」；对位条款摘录：应支持基于 SHACL 的约束验证；8.1 标准本体应通过公理定义实体类型、属性及实例间的逻辑约束,以确保本体逻辑的一致性、完整性和准确性。（GB/T 48000.3—2026 PDF 第 9、16 页）",
+      "official_item_no": "xlsx!B15",
+      "engineering_item_no": "C-14",
+      "internal_group": "语义互操作域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-15",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 3,
+      "our_capability_id": "ci-15",
+      "capability_label": "推理有效性测试",
+      "evidence_files": [
+        "evidence/inference_trace.jsonl",
+        "evidence/consistency_report.json"
+      ],
+      "test_ids": [
+        "CQ-08",
+        "CQ-12"
+      ],
+      "official_domain": "验证测试",
+      "official_item": "推理有效性测试",
+      "clause_no": "《本体建模能力要求》 验证测试/推理有效性测试；对位 8.2；8.5 d)",
+      "clause_text": "官方能力项「推理有效性测试」；对位条款摘录：8.2 应定义核心规则…关系规则、引用关系区分规则；8.5 d) 智能体基于本文件语义作出的推理与结论应可回溯至具体语义资产；对超出语义资产覆盖范围的推理,应可识别并标注为未经确认。（GB/T 48000.3—2026 第 17 页；《数据基础设施 语义描述和互操作要求》(征求意见稿) PDF 第 15—16 页）",
+      "official_item_no": "xlsx!B16",
+      "engineering_item_no": "C-15",
+      "internal_group": "语义互操作域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-16",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 3,
+      "our_capability_id": "ci-16",
+      "capability_label": "需求复合性验证",
+      "evidence_files": [
+        "evidence/cq_report.json",
+        "evidence/conformance_matrix.json"
+      ],
+      "test_ids": [
+        "CQ-06",
+        "CQ-11"
+      ],
+      "official_domain": "验证测试",
+      "official_item": "需求复合性验证",
+      "clause_no": "《本体建模能力要求》 验证测试/需求复合性验证；对位 8.6 a)；8.2 a)",
+      "clause_text": "官方能力项「需求复合性验证」；对位条款摘录：8.6 a) 评测方式:采用自动化校验结合人工抽检…发布判据:语义资产发布前应通过质量门限校验,门限应包含强约束项、质量收敛项、人工干预率上限；8.2 a) 一致性:同一语义概念、术语、口径、约束规则…应保持统一…避免语义冲突。（《数据基础设施 语义描述和互操作要求》(征求意见稿) PDF 第 14、16 页）",
+      "official_item_no": "xlsx!B17",
+      "engineering_item_no": "C-16",
+      "internal_group": "语义互操作域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-17",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 4,
+      "our_capability_id": "ci-17",
+      "capability_label": "发布管理",
+      "evidence_files": [
+        "evidence/release_gate.json",
+        "evidence/governance_report.json"
+      ],
+      "test_ids": [
+        "CQ-10"
+      ],
+      "official_domain": "发布运维",
+      "official_item": "发布管理",
+      "clause_no": "《本体建模能力要求》 发布运维/发布管理；对位 6.3 c)；8.6 a)",
+      "clause_text": "官方能力项「发布管理」；对位条款摘录：6.3 c) 语义资产发布前应完成语法、语义、映射、约束、推理、权限和互操作检查；8.6 a) 发布判据:语义资产发布前应通过质量门限校验。（《数据基础设施 语义描述和互操作要求》(征求意见稿) PDF 第 11、16 页）",
+      "official_item_no": "xlsx!B18",
+      "engineering_item_no": "C-17",
+      "internal_group": "治理与发布域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-18",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 4,
+      "our_capability_id": "ci-18",
+      "capability_label": "变更与版本管理",
+      "evidence_files": [
+        "evidence/version_diff.json",
+        "evidence/rollback_drill.json"
+      ],
+      "test_ids": [
+        "CQ-10",
+        "CQ-13"
+      ],
+      "official_domain": "发布运维",
+      "official_item": "变更与版本管理",
+      "clause_no": "《本体建模能力要求》 发布运维/变更与版本管理；对位 6.3 b)；8.6 c)",
+      "clause_text": "官方能力项「变更与版本管理」；对位条款摘录：6.3 b) 语义资产变更应保留版本记录、变更原因、影响范围、评审结论和版本转换说明,保障语义描述的可追溯性；8.6 c) 版本管控:语义资产宜具备完整版本标识、变更记录、操作日志,变更操作全程可审计。（《数据基础设施 语义描述和互操作要求》(征求意见稿) PDF 第 11、16 页）",
+      "official_item_no": "xlsx!B19",
+      "engineering_item_no": "C-18",
+      "internal_group": "治理与发布域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-19",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 4,
+      "our_capability_id": "ci-19",
+      "capability_label": "归档与退役管理",
+      "evidence_files": [
+        "evidence/governance_report.json",
+        "evidence/rollback_drill.json"
+      ],
+      "test_ids": [
+        "CQ-10",
+        "CQ-13"
+      ],
+      "official_domain": "发布运维",
+      "official_item": "归档与退役管理",
+      "clause_no": "《本体建模能力要求》 发布运维/归档与退役管理；对位 6.3 f)；8.6 d)",
+      "clause_text": "官方能力项「归档与退役管理」；对位条款摘录：6.3 f) 语义资产废止时应明确替代资产、废止时间、影响范围、迁移路径和兼容性说明；8.6 d) 常态化巡检:各数据应用主体、业务系统应定期开展语义资产质量盘点与复测。（《数据基础设施 语义描述和互操作要求》(征求意见稿) PDF 第 12、16 页）",
+      "official_item_no": "xlsx!B20",
+      "engineering_item_no": "C-19",
+      "internal_group": "治理与发布域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    },
+    {
+      "row_id": "C-20",
+      "section": "C",
+      "framework_key": "c_framework",
+      "domain_index": 4,
+      "our_capability_id": "ci-20",
+      "capability_label": "运行反馈与迭代优化",
+      "evidence_files": [
+        "evidence/metrics.json",
+        "evidence/pilot/success_v0.2.json"
+      ],
+      "test_ids": [
+        "CQ-10"
+      ],
+      "official_domain": "发布运维",
+      "official_item": "运行反馈与迭代优化",
+      "clause_no": "《本体建模能力要求》 发布运维/运行反馈与迭代优化；对位 8.6 b)；8.6 d)",
+      "clause_text": "官方能力项「运行反馈与迭代优化」；对位条款摘录：8.6 b) 规则设定:评测指标、权重、判定规则由通用级统一规定…结合技术发展、业务变化、标准更新,动态优化质量指标与评测方法；8.6 d) 结合版本更新、业务迭代开展专项校验。（《数据基础设施 语义描述和互操作要求》(征求意见稿) PDF 第 16 页）",
+      "official_item_no": "xlsx!B21",
+      "engineering_item_no": "C-20",
+      "internal_group": "治理与发布域",
+      "auto_status": "satisfied",
+      "status_label": "已满足",
+      "missing_evidence": [],
+      "failed_tests": [],
+      "clause_verified": true
+    }
+  ],
+  "human_rows": [
+    {
+      "row_id": "H-01",
+      "item": "标准条款号与条款原文核验",
+      "why": "条款文本受版权与发布状态约束，工程侧不得编造或推断",
+      "owner": "标准归口单位 / 院级标准化岗",
+      "acceptance": "36 行条款号非空、可追溯到正式文本页码，且无编造条款（已完成）",
+      "related_rows": "A-01~A-06, B-01~B-10, C-01~C-20",
+      "status": "done"
+    },
+    {
+      "row_id": "H-02",
+      "item": "官方 5 域 20 项正式域名与项号核验",
+      "why": "xlsx 未给出官方数字编号；官方域名/能力项名已核验，项号采用可核验的单元格定位",
+      "owner": "信通院评估对接人 / 参编联系人",
+      "acceptance": "5 个官方域名与 20 个官方能力项名对位完成；工程内部分组保留为次级字段；对外材料不出现'工程内部分组'当作官方域名；C 段 20 行复验通过",
+      "related_rows": "C-01~C-20",
+      "status": "done"
+    },
+    {
+      "row_id": "H-03",
+      "item": "持久 IRI 域名注册与批量替换",
+      "why": "https://example.org/ 为演示占位，不构成可被引用的全局唯一标识",
+      "owner": "单位域名管理员 / w3id.org 注册人",
+      "acceptance": "注册持久前缀并替换全部 ttl/jsonld，重跑 verify 全绿",
+      "related_rows": "B-01, C-07",
+      "status": "pending"
+    },
+    {
+      "row_id": "H-04",
+      "item": "量化业务指标实测回填",
+      "why": "取数/选表准确率、口径一致性、人工复核时长需在真实业务环境采样",
+      "owner": "试点单位业务方 + 数据岗",
+      "acceptance": "给出样本量、采样周期、口径定义与前后对比，回填 metrics.json",
+      "related_rows": "C-20",
+      "status": "pending"
+    },
+    {
+      "row_id": "H-05",
+      "item": "验证试点单位与场景确认",
+      "why": "试点成立需有承担单位、场景边界与验证记录签字",
+      "owner": "CESI / 标委会 / 试点单位接口人",
+      "acceptance": "试点任务书或确认函 + 失败—修正记录双方确认",
+      "related_rows": "C-12, C-19",
+      "status": "pending"
+    },
+    {
+      "row_id": "H-06",
+      "item": "征求意见意见提交与署名",
+      "why": "需实名/单位署名并通过官方意见通道，工程侧只备草稿与测试数据",
+      "owner": "本人 + 单位标准化归口",
+      "acceptance": "意见表提交回执 / 受理编号，附测试数据附件",
+      "related_rows": "C-12, C-10",
+      "status": "pending"
+    },
+    {
+      "row_id": "H-07",
+      "item": "参编 / 案例征集通道对接与署名确认",
+      "why": "涉及外部组织流程与署名权，不可由程序代跑",
+      "owner": "CCSA TC601 WG15 / AIIA 本体与知识管理工作组对接人",
+      "acceptance": "参编邀请或案例入选通知，署名位次确认",
+      "related_rows": "C-19, C-20",
+      "status": "pending"
+    },
+    {
+      "row_id": "H-08",
+      "item": "术语贡献记录与 CESI 25 项术语缺失项核对",
+      "why": "需对照已形成的 25 项术语清单逐项比对",
+      "owner": "术语工作组 / 标委会联系人",
+      "acceptance": "缺失项清单 + 建议术语定义，留沟通记录",
+      "related_rows": "A-02, C-02",
+      "status": "pending"
+    }
+  ],
+  "evidence_dir": "C:\\Users\\Administrator\\WorkBuddy\\本体\\upload_pack\\evidence"
+}

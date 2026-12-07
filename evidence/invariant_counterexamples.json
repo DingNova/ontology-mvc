@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-07T15:49:17+08:00",
+  "policy": "三条不变式各配一条可复现反例与拒绝原因码；映射/继承/回退均不得改变显式授权集合",
+  "invariants": [
+    {
+      "invariant": "对齐不扩权（概念映射/近似匹配）",
+      "counterexample": "由 skos:closeMatch 推导出的行业资产 CM-TariffRule，请求 semantic:write",
+      "expected": "拒绝且授权集合不变",
+      "reason_code": "DENY_INFERENCE_ESCALATION",
+      "observed_allowed": false,
+      "reproduce": "python -m pytest -q tests/test_access_control.py::test_mapping_does_not_escalate_authorization",
+      "evidence_ref": "evidence/access_control_report.json"
+    },
+    {
+      "invariant": "继承不继承授权",
+      "counterexample": "沿 rdfs:subClassOf / owl:equivalentClass 推导出核心类 SemanticRule 作为候选资产",
+      "expected": "拒绝且不得据继承路径获得授权",
+      "reason_code": "DENY_INFERENCE_ESCALATION",
+      "observed_allowed": false,
+      "reproduce": "python -m pytest -q tests/test_access_control.py::test_inheritance_does_not_escalate_authorization",
+      "evidence_ref": "evidence/alignment_evidence.json (R4)"
+    },
+    {
+      "invariant": "回退不恢复撤销",
+      "counterexample": "模型回退到 0.1.0，且旧版本快照携带已撤销的授权",
+      "expected": "阻断复活，撤销仍生效",
+      "reason_code": "DENY_REVOKED",
+      "observed_allowed": false,
+      "rollback_event": "ROLLBACK_PRIVILEGE_RESURRECTION_BLOCKED",
+      "resurrection_attempts_blocked": 1,
+      "reproduce": "python -m pytest -q tests/test_access_control.py::test_revocation_survives_model_rollback",
+      "evidence_ref": "evidence/rollback_drill.json"
+    }
+  ],
+  "all_passed": true
+}

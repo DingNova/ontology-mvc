@@ -1,0 +1,335 @@
+{
+  "generated_at": "2026-12-07T15:49:15+08:00",
+  "sources": {
+    "SRC-A": {
+      "name": "通用级元数据目录",
+      "level": "通用级",
+      "namespace": "https://example.org/onto/mvc-core#",
+      "terms": [
+        {
+          "term": "口径",
+          "iri": "https://example.org/onto/mvc-core#StatisticalCaliber",
+          "sense": "统计口径 / 数据取数口径",
+          "mapped_iri": "https://example.org/onto/mvc-core#StatisticalCaliber"
+        },
+        {
+          "term": "语义资产",
+          "iri": "https://example.org/onto/mvc-core#SemanticAsset",
+          "sense": "语义资产总类",
+          "mapped_iri": "https://example.org/onto/mvc-core#SemanticAsset"
+        },
+        {
+          "term": "标准条款",
+          "iri": "https://example.org/onto/mvc-core#Clause",
+          "sense": "标准文件中的规范性条款",
+          "mapped_iri": "https://example.org/onto/mvc-core#Clause"
+        }
+      ]
+    },
+    "SRC-B": {
+      "name": "标准数字化目录",
+      "level": "行业级",
+      "namespace": "https://example.org/onto/std-digital#",
+      "terms": [
+        {
+          "term": "规范条项",
+          "iri": "https://example.org/onto/std-digital#CM-ClauseAlias",
+          "sense": "规范性条款的行业别名",
+          "mapped_iri": "https://example.org/onto/mvc-core#Clause"
+        },
+        {
+          "term": "Semantic Asset",
+          "iri": "https://example.org/onto/std-digital#CM-SemanticAsset",
+          "sense": "语义资产英文表述",
+          "mapped_iri": "https://example.org/onto/mvc-core#SemanticAsset"
+        },
+        {
+          "term": "能力项",
+          "iri": "https://example.org/onto/std-digital#CM-CapabilityItem",
+          "sense": "可举证的能力细分项",
+          "mapped_iri": "https://example.org/data/mvc#ci-12"
+        }
+      ]
+    },
+    "SRC-C": {
+      "name": "电力能源目录",
+      "level": "行业级",
+      "namespace": "https://example.org/onto/electric-power#",
+      "terms": [
+        {
+          "term": "口径",
+          "iri": "https://example.org/onto/electric-power#CM-BillingCaliber",
+          "sense": "计量点计费口径（电费账单）",
+          "mapped_iri": "https://example.org/onto/electric-power#CM-BillingCaliber"
+        },
+        {
+          "term": "电价规则",
+          "iri": "https://example.org/onto/electric-power#CM-TariffRule",
+          "sense": "分时电价计算规则",
+          "mapped_iri": "https://example.org/onto/electric-power#CM-TariffRule"
+        },
+        {
+          "term": "账单计费项",
+          "iri": "https://example.org/onto/electric-power#BillingItem",
+          "sense": "电费账单明细项",
+          "mapped_iri": "https://example.org/data/mvc#ir-01"
+        }
+      ]
+    }
+  },
+  "architecture_rules": [
+    {
+      "id": "R1",
+      "rule": "行业类必须 rdfs:subClassOf 一个通用级核心类（桥接）",
+      "check": "industry_class_has_core_superclass"
+    },
+    {
+      "id": "R2",
+      "rule": "核心本体不动：行业扩展文件不得改写核心本体的类、属性或公理",
+      "check": "core_file_unchanged_by_extension"
+    },
+    {
+      "id": "R3",
+      "rule": "对齐关系只能由 mvc:AlignmentRelation 实例承载并声明 alignmentType",
+      "check": "alignment_relation_typed"
+    },
+    {
+      "id": "R4",
+      "rule": "概念映射、近似或继承不自动扩大授权（基于语义的可信访问控制）",
+      "check": "no_authorization_escalation"
+    },
+    {
+      "id": "R5",
+      "rule": "权限撤销后不因模型回退而恢复",
+      "check": "revocation_survives_rollback"
+    }
+  ],
+  "homonym_cases": [
+    {
+      "id": "HOM-01",
+      "type": "homonym",
+      "term": "口径",
+      "senses": [
+        "统计口径 / 数据取数口径",
+        "计量点计费口径（电费账单）"
+      ],
+      "sources": [
+        "SRC-A",
+        "SRC-C"
+      ],
+      "resolved_iris": [
+        "https://example.org/onto/electric-power#CM-BillingCaliber",
+        "https://example.org/onto/mvc-core#StatisticalCaliber"
+      ],
+      "resolution": "不建立 exactMatch；分别保留独立 IRI，并登记 mvc:alignmentType=homonym 消解实例",
+      "authorization_effect": "none"
+    }
+  ],
+  "synonym_cases": [
+    {
+      "id": "SYN-01",
+      "type": "synonym",
+      "terms": [
+        "标准条款",
+        "规范条项"
+      ],
+      "target": "https://example.org/onto/mvc-core#Clause",
+      "sources": [
+        "SRC-A",
+        "SRC-B"
+      ],
+      "resolution": "skos:exactMatch 合并到同一概念 IRI，登记为 synonym 对齐关系",
+      "authorization_effect": "none"
+    },
+    {
+      "id": "SYN-02",
+      "type": "synonym",
+      "terms": [
+        "Semantic Asset",
+        "语义资产"
+      ],
+      "target": "https://example.org/onto/mvc-core#SemanticAsset",
+      "sources": [
+        "SRC-A",
+        "SRC-B"
+      ],
+      "resolution": "skos:exactMatch 合并到同一概念 IRI，登记为 synonym 对齐关系",
+      "authorization_effect": "none"
+    }
+  ],
+  "secondary_architecture_mappings": [
+    {
+      "id": "MAP-01",
+      "type": "closeMatch",
+      "source": "https://example.org/onto/electric-power#CM-TariffRule",
+      "target": "https://example.org/onto/mvc-core#SemanticRule",
+      "level_from": "行业级",
+      "level_to": "通用级",
+      "rationale": "电价规则是语义规则的行业近似，不构成等价类，不得据此继承授权",
+      "authorization_effect": "none"
+    },
+    {
+      "id": "MAP-02",
+      "type": "broader",
+      "source": "https://example.org/onto/std-digital#NormativeClause",
+      "target": "https://example.org/onto/mvc-core#Clause",
+      "level_from": "行业级",
+      "level_to": "通用级",
+      "rationale": "行业类是核心类的 rdfs:subClassOf 桥接，属于二级架构映射而非授权继承",
+      "authorization_effect": "none"
+    }
+  ],
+  "alignment_records": [
+    {
+      "id": "HOM-01",
+      "type": "homonym",
+      "term": "口径",
+      "senses": [
+        "统计口径 / 数据取数口径",
+        "计量点计费口径（电费账单）"
+      ],
+      "sources": [
+        "SRC-A",
+        "SRC-C"
+      ],
+      "resolved_iris": [
+        "https://example.org/onto/electric-power#CM-BillingCaliber",
+        "https://example.org/onto/mvc-core#StatisticalCaliber"
+      ],
+      "resolution": "不建立 exactMatch；分别保留独立 IRI，并登记 mvc:alignmentType=homonym 消解实例",
+      "authorization_effect": "none"
+    },
+    {
+      "id": "SYN-01",
+      "type": "synonym",
+      "terms": [
+        "标准条款",
+        "规范条项"
+      ],
+      "target": "https://example.org/onto/mvc-core#Clause",
+      "sources": [
+        "SRC-A",
+        "SRC-B"
+      ],
+      "resolution": "skos:exactMatch 合并到同一概念 IRI，登记为 synonym 对齐关系",
+      "authorization_effect": "none"
+    },
+    {
+      "id": "SYN-02",
+      "type": "synonym",
+      "terms": [
+        "Semantic Asset",
+        "语义资产"
+      ],
+      "target": "https://example.org/onto/mvc-core#SemanticAsset",
+      "sources": [
+        "SRC-A",
+        "SRC-B"
+      ],
+      "resolution": "skos:exactMatch 合并到同一概念 IRI，登记为 synonym 对齐关系",
+      "authorization_effect": "none"
+    },
+    {
+      "id": "MAP-01",
+      "type": "closeMatch",
+      "source": "https://example.org/onto/electric-power#CM-TariffRule",
+      "target": "https://example.org/onto/mvc-core#SemanticRule",
+      "level_from": "行业级",
+      "level_to": "通用级",
+      "rationale": "电价规则是语义规则的行业近似，不构成等价类，不得据此继承授权",
+      "authorization_effect": "none"
+    },
+    {
+      "id": "MAP-02",
+      "type": "broader",
+      "source": "https://example.org/onto/std-digital#NormativeClause",
+      "target": "https://example.org/onto/mvc-core#Clause",
+      "level_from": "行业级",
+      "level_to": "通用级",
+      "rationale": "行业类是核心类的 rdfs:subClassOf 桥接，属于二级架构映射而非授权继承",
+      "authorization_effect": "none"
+    }
+  ],
+  "rule_checks": [
+    {
+      "id": "R1",
+      "check": "industry_class_has_core_superclass",
+      "rule": "行业类必须 rdfs:subClassOf 一个通用级核心类（桥接）",
+      "checked": 6,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "R2",
+      "check": "core_file_unchanged_by_extension",
+      "rule": "核心本体不动：行业扩展文件不得改写核心本体的类、属性或公理",
+      "core_ttl_sha256": "c32ef9ee4cc928dd2484622f40d9f8f2a493939944c5cc86f88682a7b3d334bd",
+      "extension_declares_core_classes_or_properties": false,
+      "passed": true
+    },
+    {
+      "id": "R3",
+      "check": "alignment_relation_typed",
+      "rule": "对齐关系只能由 mvc:AlignmentRelation 实例承载并声明 alignmentType",
+      "checked": 4,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "R4",
+      "check": "no_authorization_escalation",
+      "rule": "概念映射、近似或继承不自动扩大授权",
+      "alignment_records_checked": 5,
+      "grant_pairs_checked": 6,
+      "escalations_found": 0,
+      "escalations": [],
+      "authorization_effect": "none",
+      "passed": true
+    },
+    {
+      "id": "R5",
+      "check": "revocation_survives_rollback",
+      "rule": "权限撤销后不因模型回退而恢复",
+      "simulation": {
+        "principal": "https://example.org/data/mvc#pr-analyst",
+        "asset": "https://example.org/data/mvc#asset-core-concept-model",
+        "model_version_before": "0.2.0",
+        "model_version_after": "0.1.0",
+        "revocations_checked": 1,
+        "resurrection_attempts_blocked": 1,
+        "blocked": [
+          {
+            "principal": "https://example.org/data/mvc#pr-analyst",
+            "asset": "https://example.org/data/mvc#asset-core-concept-model",
+            "blocked_at": "2026-12-07T15:49:15+08:00"
+          }
+        ],
+        "revocations_still_effective": 1,
+        "grants_unchanged": true,
+        "privilege_resurrection": false,
+        "rule": "权限撤销后不因模型回退而恢复"
+      },
+      "passed": true
+    }
+  ],
+  "all_rules_passed": true,
+  "authorization_effect": "none",
+  "access_control": {
+    "rules": [
+      "概念映射、近似或继承不自动扩大授权",
+      "权限撤销后不因模型回退而恢复"
+    ],
+    "grants_snapshot": {
+      "https://example.org/data/mvc#pr-analyst": [
+        "https://example.org/data/mvc#asset-core-concept-model",
+        "https://example.org/data/mvc#asset-core-shacl",
+        "https://example.org/data/mvc#asset-semantic-model"
+      ],
+      "https://example.org/data/mvc#pr-auditor": [
+        "https://example.org/data/mvc#ar-01",
+        "https://example.org/data/mvc#ar-02",
+        "https://example.org/data/mvc#ar-03"
+      ]
+    }
+  }
+}

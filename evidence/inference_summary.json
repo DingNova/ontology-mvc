@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-07T15:49:17+08:00",
+  "inferred_triples": 52,
+  "depth_reached": 2,
+  "rules_fired": [
+    "R-DOMAIN",
+    "R-INVERSE",
+    "R-PROPERTY-CHAIN",
+    "R-SUBCLASS-TRANS",
+    "R-SYMMETRIC",
+    "R-TYPE-UP"
+  ],
+  "rule_labels": {
+    "R-SUBCLASS-TRANS": "rdfs:subClassOf 传递闭包（A-04）",
+    "R-TYPE-UP": "实例类型沿类层次上推",
+    "R-DOMAIN": "rdfs:domain 推导主体类型（A-05 定义域/值域/方向）",
+    "R-RANGE": "rdfs:range 推导客体类型（A-05 定义域/值域/方向）",
+    "R-INVERSE": "owl:inverseOf 双向关系方向（A-05）",
+    "R-SYMMETRIC": "owl:SymmetricProperty 对称性",
+    "R-TRANSITIVE": "owl:TransitiveProperty 传递性（A-04）",
+    "R-EQ-CLASS": "owl:equivalentClass 等价类推导",
+    "R-EQ-PROPERTY": "owl:equivalentProperty 等价属性推导",
+    "R-PROPERTY-CHAIN": "owl:propertyChainAxiom 属性链（A-08）"
+  },
+  "conflict_count": 0,
+  "conflicts": []
+}

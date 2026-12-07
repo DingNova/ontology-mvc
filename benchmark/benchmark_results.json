@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-12-07T15:47:45+08:00",
+  "scope_note": "工程内两档推理器 × 两种运行时配置，非第三方框架；升级路径见 REPORT.md N-06",
+  "cq_set": "tests/competency_questions.json（20 条，含正例/反例/失败分类）",
+  "reasoners": [
+    {
+      "name": "RDFS-Transitive",
+      "closure_triples": 626,
+      "passed": 20,
+      "total": 20,
+      "accuracy": 1.0,
+      "elapsed_ms": 372.97
+    },
+    {
+      "name": "MVC-Full",
+      "closure_triples": 634,
+      "passed": 20,
+      "total": 20,
+      "accuracy": 1.0,
+      "elapsed_ms": 361.28
+    }
+  ],
+  "consistency_rate": 1.0,
+  "agreed_cq": 20,
+  "failure_classification": {},
+  "raw_verdicts": {
+    "RDFS-Transitive": {
+      "CQ-01": "PASS",
+      "CQ-02": "PASS",
+      "CQ-03": "PASS",
+      "CQ-04": "PASS",
+      "CQ-05": "PASS",
+      "CQ-06": "PASS",
+      "CQ-07": "PASS",
+      "CQ-08": "PASS",
+      "CQ-09": "PASS",
+      "CQ-10": "PASS",
+      "CQ-11": "PASS",
+      "CQ-12": "PASS",
+      "CQ-13": "PASS",
+      "CQ-14": "PASS",
+      "CQ-15": "PASS",
+      "CQ-16": "PASS",
+      "CQ-17": "PASS",
+      "CQ-18": "PASS",
+      "CQ-19": "PASS",
+      "CQ-20": "PASS"
+    },
+    "MVC-Full": {
+      "CQ-01": "PASS",
+      "CQ-02": "PASS",
+      "CQ-03": "PASS",
+      "CQ-04": "PASS",
+      "CQ-05": "PASS",
+      "CQ-06": "PASS",
+      "CQ-07": "PASS",
+      "CQ-08": "PASS",
+      "CQ-09": "PASS",
+      "CQ-10": "PASS",
+      "CQ-11": "PASS",
+      "CQ-12": "PASS",
+      "CQ-13": "PASS",
+      "CQ-14": "PASS",
+      "CQ-15": "PASS",
+      "CQ-16": "PASS",
+      "CQ-17": "PASS",
+      "CQ-18": "PASS",
+      "CQ-19": "PASS",
+      "CQ-20": "PASS"
+    }
+  },
+  "runtimes": [
+    {
+      "name": "QueryOnly",
+      "phases": [
+        "DISCOVER",
+        "QUERY"
+      ],
+      "steps": 2,
+      "query_rows": 20,
+      "writeback_triples": 0,
+      "elapsed_ms": 11.13
+    },
+    {
+      "name": "Full",
+      "phases": [
+        "QUERY",
+        "REASON",
+        "ACT"
+      ],
+      "steps": 6,
+      "query_rows": 20,
+      "writeback_triples": 11,
+      "elapsed_ms": 252.84
+    }
+  ],
+  "note": "两种均为本工程内运行时配置，非第三方 Agent 框架",
+  "reproduce": "python -m mvc benchmark",
+  "output": "benchmark/benchmark_results.json"
+}

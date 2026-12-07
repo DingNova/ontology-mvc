@@ -1,0 +1,473 @@
+{
+  "schema_version": "1.0",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "pass_rate": 1.0,
+  "inference_consistency_checks": [
+    "CQ-01",
+    "CQ-03",
+    "CQ-05",
+    "CQ-15"
+  ],
+  "results": [
+    {
+      "id": "CQ-01",
+      "question": "工件是否显式区分 OWL 类与实例？类层次是否达到可用的规模？",
+      "capability_item": "ci-03",
+      "domain": "形式化编码域",
+      "graph_mode": "both",
+      "expected": {
+        "mode": "min_value",
+        "var": "n",
+        "value": 30
+      },
+      "base": {
+        "verdict": "PASS",
+        "row_count": 1,
+        "reason": "n=33.0 >= 30",
+        "sample": [
+          "(rdflib.term.Literal('33', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#integer')),)"
+        ]
+      },
+      "closure": {
+        "verdict": "PASS",
+        "row_count": 1,
+        "reason": "n=33.0 >= 30",
+        "sample": [
+          "(rdflib.term.Literal('33', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#integer')),)"
+        ]
+      },
+      "inference_consistency": true,
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-02",
+      "question": "行业扩展是否使用独立命名空间并显式声明扩展自哪个核心命名空间？",
+      "capability_item": "ci-04",
+      "domain": "形式化编码域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "min_rows",
+        "value": 2
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 2,
+        "reason": "rows=2 >= 2",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/data/mvc#ns-std'), rdflib.term.URIRef('https://example.org/data/mvc#ns-core'))",
+          "(rdflib.term.URIRef('https://example.org/data/mvc#ns-ep'), rdflib.term.URIRef('https://example.org/data/mvc#ns-core'))"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-03",
+      "question": "对象属性与数据属性是否显式分离、无重叠声明？",
+      "capability_item": "ci-08",
+      "domain": "形式化编码域",
+      "graph_mode": "both",
+      "expected": {
+        "mode": "min_rows",
+        "value": 10
+      },
+      "base": {
+        "verdict": "PASS",
+        "row_count": 14,
+        "reason": "rows=14 >= 10",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#hasClause'),)",
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#mapsToCapability'),)",
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#evidencedBy'),)"
+        ]
+      },
+      "closure": {
+        "verdict": "PASS",
+        "row_count": 14,
+        "reason": "rows=14 >= 10",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#governedBy'),)",
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#derivedFrom'),)",
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#authorizedFor'),)"
+        ]
+      },
+      "inference_consistency": true,
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-04",
+      "question": "对象属性是否显式声明定义域、值域与关系方向？",
+      "capability_item": "ci-09",
+      "domain": "验证测试域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "min_rows",
+        "value": 12
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 14,
+        "reason": "rows=14 >= 12",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#hasClause'), rdflib.term.URIRef('https://example.org/onto/mvc-core#Standard'), rdflib.term.URIRef('https://example.org/onto/mvc-core#Clause'))",
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#mapsToCapability'), rdflib.term.URIRef('https://example.org/onto/mvc-core#ConformanceEvidence'), rdflib.term.URIRef('https://example.org/onto/mvc-core#CapabilityItem'))",
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#evidencedBy'), rdflib.term.URIRef('https://example.org/onto/mvc-core#CapabilityItem'), rdflib.term.URIRef('https://example.org/onto/mvc-core#ConformanceEvidence'))"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-05",
+      "question": "静态语义资产（概念模型/语义模型/语义规则）与动态语义资产（实例/对齐关系/推理结果）是否都建模？",
+      "capability_item": "ci-16",
+      "domain": "语义互操作域",
+      "graph_mode": "both",
+      "expected": {
+        "mode": "min_rows",
+        "value": 6
+      },
+      "base": {
+        "verdict": "PASS",
+        "row_count": 7,
+        "reason": "rows=7 >= 6",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#ConceptModel'),)",
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#SemanticModel'),)",
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#SemanticRule'),)"
+        ]
+      },
+      "closure": {
+        "verdict": "PASS",
+        "row_count": 11,
+        "reason": "rows=11 >= 6",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#SemanticRule'),)",
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#SemanticModel'),)",
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#ConceptModel'),)"
+        ]
+      },
+      "inference_consistency": true,
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-06",
+      "question": "每个能力项是否至少挂一份符合性证据（不过关不发布）？",
+      "capability_item": "ci-12",
+      "domain": "验证测试域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "min_rows",
+        "value": 20
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 20,
+        "reason": "rows=20 >= 20",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/data/mvc#ci-01'),)",
+          "(rdflib.term.URIRef('https://example.org/data/mvc#ci-02'),)",
+          "(rdflib.term.URIRef('https://example.org/data/mvc#ci-03'),)"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-07",
+      "question": "是否覆盖同词异义/异词同义/近似匹配/精确匹配四类对齐关系？",
+      "capability_item": "ci-15",
+      "domain": "语义互操作域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "contains_values",
+        "var": "t",
+        "values": [
+          "synonym",
+          "homonym",
+          "closeMatch",
+          "exactMatch"
+        ]
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 4,
+        "reason": "got=['closeMatch', 'exactMatch', 'homonym', 'synonym'] missing=[]",
+        "sample": [
+          "(rdflib.term.Literal('synonym'),)",
+          "(rdflib.term.Literal('homonym'),)",
+          "(rdflib.term.Literal('closeMatch'),)"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-08",
+      "question": "推理结果是否可追溯到其来源语义资产？",
+      "capability_item": "ci-17",
+      "domain": "治理与发布域",
+      "graph_mode": "closure",
+      "expected": {
+        "mode": "min_rows",
+        "value": 1
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 5,
+        "reason": "rows=5 >= 1",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/data/mvc#ir-01'), rdflib.term.URIRef('https://example.org/data/mvc#asset-core-concept-model'))",
+          "(rdflib.term.URIRef('https://example.org/data/mvc#al-01'), rdflib.term.URIRef('https://example.org/data/mvc#asset-core-concept-model'))",
+          "(rdflib.term.URIRef('https://example.org/data/mvc#al-02'), rdflib.term.URIRef('https://example.org/data/mvc#asset-core-concept-model'))"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-09",
+      "question": "智能体动作是否具备治理规则、审计记录、前置权限与强制留痕四要素？",
+      "capability_item": "ci-18",
+      "domain": "治理与发布域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "min_rows",
+        "value": 3
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 3,
+        "reason": "rows=3 >= 3",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/data/mvc#act-query-capability-coverage'),)",
+          "(rdflib.term.URIRef('https://example.org/data/mvc#act-materialize-inference'),)",
+          "(rdflib.term.URIRef('https://example.org/data/mvc#act-writeback-alignment'),)"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-10",
+      "question": "版本链是否可比对（含取代关系），支撑版本比对与回滚归档？",
+      "capability_item": "ci-19",
+      "domain": "治理与发布域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "min_rows",
+        "value": 2
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 2,
+        "reason": "rows=2 >= 2",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/data/mvc#ver-v0-1-0'), rdflib.term.Literal('0.1.0'))",
+          "(rdflib.term.URIRef('https://example.org/data/mvc#ver-v0-2-0'), rdflib.term.Literal('0.2.0'))"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-11",
+      "question": "IRI 模板是否全局唯一（无两个资产共用同一 IRI）？",
+      "capability_item": "ci-07",
+      "domain": "形式化编码域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "zero_rows"
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 0,
+        "reason": "rows=0 (期望 0)",
+        "sample": []
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-12",
+      "question": "本体公理是否显式写出（不相交/互逆/传递/函数性/属性链）？",
+      "capability_item": "ci-10",
+      "domain": "验证测试域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "min_rows",
+        "value": 10
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 14,
+        "reason": "rows=14 >= 10",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#DynamicSemanticAsset'),)",
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#IndustryExtension'),)",
+          "(rdflib.term.URIRef('https://example.org/onto/mvc-core#mapsToCapability'),)"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-13",
+      "question": "权限撤销是否有不可篡改的留痕载体（撤销记录带时间戳）？",
+      "capability_item": "ci-19",
+      "domain": "治理与发布域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "min_rows",
+        "value": 1
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 1,
+        "reason": "rows=1 >= 1",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/data/mvc#rev-01'), rdflib.term.Literal('2026-12-06T18:03:00+08:00', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#dateTime')))"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-14",
+      "question": "符合性证据是否显式区分'已满足'与'待人工核验'两种状态？",
+      "capability_item": "ci-10",
+      "domain": "验证测试域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "contains_values",
+        "var": "s",
+        "values": [
+          "satisfied",
+          "pending-human-review"
+        ]
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 2,
+        "reason": "got=['pending-human-review', 'satisfied'] missing=[]",
+        "sample": [
+          "(rdflib.term.Literal('satisfied'),)",
+          "(rdflib.term.Literal('pending-human-review'),)"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-15",
+      "question": "反例：不应存在同时属于静态与动态语义资产的实例（不相交公理）",
+      "capability_item": "ci-10",
+      "domain": "验证测试域",
+      "graph_mode": "both",
+      "expected": {
+        "mode": "zero_rows"
+      },
+      "base": {
+        "verdict": "PASS",
+        "row_count": 0,
+        "reason": "rows=0 (期望 0)",
+        "sample": []
+      },
+      "closure": {
+        "verdict": "PASS",
+        "row_count": 0,
+        "reason": "rows=0 (期望 0)",
+        "sample": []
+      },
+      "inference_consistency": true,
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-16",
+      "question": "反例：不应存在缺少治理规则或审计记录的智能体动作",
+      "capability_item": "ci-18",
+      "domain": "治理与发布域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "zero_rows"
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 0,
+        "reason": "rows=0 (期望 0)",
+        "sample": []
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-17",
+      "question": "反例：不应存在未授权主体（guest）获得任何语义资产授权",
+      "capability_item": "ci-19",
+      "domain": "治理与发布域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "zero_rows"
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 0,
+        "reason": "rows=0 (期望 0)",
+        "sample": []
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-18",
+      "question": "反例：不应存在不符合命名空间规范的 IRI 模板",
+      "capability_item": "ci-07",
+      "domain": "形式化编码域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "zero_rows"
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 0,
+        "reason": "rows=0 (期望 0)",
+        "sample": []
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-19",
+      "question": "CQ 题库本体登记是否覆盖 ≥20 条能力问题实例",
+      "capability_item": "ci-12",
+      "domain": "验证测试域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "min_rows",
+        "value": 20
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 20,
+        "reason": "rows=20 >= 20",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/data/mvc#cq-01'),)",
+          "(rdflib.term.URIRef('https://example.org/data/mvc#cq-02'),)",
+          "(rdflib.term.URIRef('https://example.org/data/mvc#cq-03'),)"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "CQ-20",
+      "question": "已满足状态的符合性证据是否覆盖主要能力域（≥6 份）",
+      "capability_item": "ci-20",
+      "domain": "治理与发布域",
+      "graph_mode": "base",
+      "expected": {
+        "mode": "min_rows",
+        "value": 6
+      },
+      "result": {
+        "verdict": "PASS",
+        "row_count": 7,
+        "reason": "rows=7 >= 6",
+        "sample": [
+          "(rdflib.term.URIRef('https://example.org/data/mvc#ev-01'),)",
+          "(rdflib.term.URIRef('https://example.org/data/mvc#ev-02'),)",
+          "(rdflib.term.URIRef('https://example.org/data/mvc#ev-03'),)"
+        ]
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "generated_at": "2026-12-07T15:49:18+08:00"
+}

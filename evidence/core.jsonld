@@ -1,0 +1,1964 @@
+{
+  "@context": {
+    "alignmentType": {
+      "@id": "https://example.org/onto/mvc-core#alignmentType"
+    },
+    "auditRequired": {
+      "@id": "https://example.org/onto/mvc-core#auditRequired",
+      "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+    },
+    "clauseNo": {
+      "@id": "https://example.org/onto/mvc-core#clauseNo"
+    },
+    "d": "https://example.org/data/mvc#",
+    "dct": "http://purl.org/dc/terms/",
+    "ep": "https://example.org/onto/electric-power#",
+    "iriTemplate": {
+      "@id": "https://example.org/onto/mvc-core#iriTemplate",
+      "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "issuedAt": {
+      "@id": "https://example.org/onto/mvc-core#issuedAt",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "label": {
+      "@id": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "mvc": "https://example.org/onto/mvc-core#",
+    "namespaceIRI": {
+      "@id": "https://example.org/onto/mvc-core#namespaceIRI"
+    },
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "passRate": {
+      "@id": "https://example.org/onto/mvc-core#passRate",
+      "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "requiredPermission": {
+      "@id": "https://example.org/onto/mvc-core#requiredPermission"
+    },
+    "sh": "http://www.w3.org/ns/shacl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sourceId": {
+      "@id": "https://example.org/onto/mvc-core#sourceId"
+    },
+    "std": "https://example.org/onto/std-digital#",
+    "verificationStatus": {
+      "@id": "https://example.org/onto/mvc-core#verificationStatus"
+    },
+    "versionTag": {
+      "@id": "https://example.org/onto/mvc-core#versionTag"
+    },
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "d:ns-std",
+      "@type": [
+        "mvc:IndustryExtension",
+        "mvc:Namespace"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "标准数字化行业扩展"
+      },
+      "mvc:extends": {
+        "@id": "d:ns-core"
+      },
+      "namespaceIRI": "https://example.org/onto/std-digital#"
+    },
+    {
+      "@id": "d:cq-09",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-18"
+      }
+    },
+    {
+      "@id": "d:cq-15",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-19"
+      }
+    },
+    {
+      "@id": "d:ev-03",
+      "@type": [
+        "mvc:ConformanceEvidence",
+        "mvc:SemanticAsset"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "evidence/consistency_report.json"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#ev-03",
+      "mvc:mapsToCapability": [
+        {
+          "@id": "d:ci-09"
+        },
+        {
+          "@id": "d:ci-10"
+        }
+      ],
+      "verificationStatus": "satisfied"
+    },
+    {
+      "@id": "d:qd-business",
+      "@type": "mvc:QualityDimension",
+      "label": {
+        "@language": "zh",
+        "@value": "业务合理性"
+      }
+    },
+    {
+      "@id": "d:ci-04",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "核心/扩展命名空间分层"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-02"
+      }
+    },
+    {
+      "@id": "d:ci-17",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "推理链路可追溯"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-04"
+      }
+    },
+    {
+      "@id": "mvc:Instance",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "实例"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:DynamicSemanticAsset"
+      }
+    },
+    {
+      "@id": "d:cq-11",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-07"
+      }
+    },
+    {
+      "@id": "mvc:namespaceIRI",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "mvc:Namespace"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "命名空间 IRI"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "d:pr-analyst",
+      "@type": "mvc:Principal",
+      "label": {
+        "@language": "zh",
+        "@value": "本体分析智能体"
+      },
+      "mvc:authorizedFor": [
+        {
+          "@id": "d:asset-core-concept-model"
+        },
+        {
+          "@id": "d:asset-semantic-model"
+        },
+        {
+          "@id": "d:asset-core-shacl"
+        }
+      ],
+      "mvc:grantedPermission": [
+        "semantic:read",
+        "semantic:infer",
+        "semantic:write"
+      ]
+    },
+    {
+      "@id": "d:ev-06",
+      "@type": [
+        "mvc:ConformanceEvidence",
+        "mvc:SemanticAsset"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "evidence/agent_trace.jsonl"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#ev-06",
+      "mvc:mapsToCapability": {
+        "@id": "d:ci-18"
+      },
+      "verificationStatus": "satisfied"
+    },
+    {
+      "@id": "d:ns-ep",
+      "@type": [
+        "mvc:IndustryExtension",
+        "mvc:Namespace"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "电力能源行业扩展"
+      },
+      "mvc:extends": {
+        "@id": "d:ns-core"
+      },
+      "namespaceIRI": "https://example.org/onto/electric-power#"
+    },
+    {
+      "@id": "std:CM-ClauseAlias",
+      "@type": "mvc:ConceptModel",
+      "label": {
+        "@language": "zh",
+        "@value": "规范条项"
+      },
+      "mvc:alignedWith": {
+        "@id": "std:CM-StandardClause"
+      },
+      "mvc:definedIn": {
+        "@id": "d:ns-std"
+      },
+      "mvc:iriTemplate": "https://example.org/onto/std-digital#CM-ClauseAlias",
+      "skos:exactMatch": {
+        "@id": "std:CM-StandardClause"
+      },
+      "sourceId": "SRC-B"
+    },
+    {
+      "@id": "d:ar-03",
+      "@type": [
+        "mvc:AuditRecord",
+        "mvc:SemanticAsset"
+      ],
+      "issuedAt": "2026-12-06T18:02:00+08:00",
+      "label": {
+        "@language": "zh",
+        "@value": "写回动作审计记录"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#ar-03"
+    },
+    {
+      "@id": "d:ev-04",
+      "@type": [
+        "mvc:ConformanceEvidence",
+        "mvc:SemanticAsset"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "evidence/inference_trace.jsonl"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#ev-04",
+      "mvc:mapsToCapability": {
+        "@id": "d:ci-17"
+      },
+      "verificationStatus": "satisfied"
+    },
+    {
+      "@id": "d:std-caict-modeling",
+      "@type": "mvc:Standard",
+      "label": {
+        "@language": "zh",
+        "@value": "《本体建模能力要求》5 域 20 项（域名与能力项名已按 xlsx 核验）"
+      },
+      "mvc:hasClause": {
+        "@id": "d:clause-pending"
+      }
+    },
+    {
+      "@id": "d:std-semantic-interop",
+      "@type": "mvc:Standard",
+      "label": {
+        "@language": "zh",
+        "@value": "TC609-6-2026-XX《数据基础设施 语义描述和互操作要求》（征求意见稿）"
+      },
+      "mvc:hasClause": {
+        "@id": "d:clause-pending"
+      }
+    },
+    {
+      "@id": "d:ci-02",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "概念抽取与术语定义"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-01"
+      }
+    },
+    {
+      "@id": "d:cq-10",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-19"
+      }
+    },
+    {
+      "@id": "d:asset-core-concept-model",
+      "@type": [
+        "mvc:ConceptModel",
+        "mvc:SemanticAsset"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "口径（统计/数据口径）"
+      },
+      "mvc:definedIn": {
+        "@id": "d:ns-core"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#asset-core-concept-model",
+      "sourceId": "SRC-A"
+    },
+    {
+      "@id": "ep:CM-BillingCaliber",
+      "@type": "mvc:ConceptModel",
+      "label": {
+        "@language": "zh",
+        "@value": "口径（计量点计费口径）"
+      },
+      "mvc:definedIn": {
+        "@id": "d:ns-ep"
+      },
+      "mvc:iriTemplate": "https://example.org/onto/electric-power#CM-BillingCaliber",
+      "sourceId": "SRC-C"
+    },
+    {
+      "@id": "mvc:VerifiedCapabilityItem",
+      "@type": "owl:Class",
+      "owl:equivalentClass": {
+        "@id": "_:n8c42f5fae90440a1bec281d48d3c4b7db1"
+      },
+      "rdfs:comment": {
+        "@language": "zh",
+        "@value": "A-06：能力项至少有 1 份符合性证据方为'已举证'；由 SHACL CapabilityItemShape 强制。"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "已举证能力项"
+      }
+    },
+    {
+      "@id": "_:n8c42f5fae90440a1bec281d48d3c4b7db1",
+      "@type": "owl:Restriction",
+      "owl:minQualifiedCardinality": {
+        "@type": "xsd:nonNegativeInteger",
+        "@value": "1"
+      },
+      "owl:onClass": {
+        "@id": "mvc:ConformanceEvidence"
+      },
+      "owl:onProperty": {
+        "@id": "mvc:evidencedBy"
+      }
+    },
+    {
+      "@id": "d:ev-07",
+      "@type": [
+        "mvc:ConformanceEvidence",
+        "mvc:SemanticAsset"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "evidence/governance_report.json"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#ev-07",
+      "mvc:mapsToCapability": [
+        {
+          "@id": "d:ci-19"
+        },
+        {
+          "@id": "d:ci-20"
+        }
+      ],
+      "verificationStatus": "satisfied"
+    },
+    {
+      "@id": "https://example.org/onto/mvc-core",
+      "@type": "owl:Ontology",
+      "dct:title": {
+        "@language": "zh",
+        "@value": "MVC 核心本体（通用级）"
+      },
+      "owl:versionIRI": {
+        "@id": "https://example.org/onto/mvc-core/0.2.0"
+      },
+      "owl:versionInfo": "0.2.0",
+      "rdfs:comment": {
+        "@language": "zh",
+        "@value": "定义语义资产、符合性证据、能力项、能力问题、智能体动作与授权的形式化概念层；核心层不含任何行业类。"
+      }
+    },
+    {
+      "@id": "d:cq-04",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-09"
+      }
+    },
+    {
+      "@id": "std:StandardDocument",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "标准文件(行业)"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:Standard"
+      }
+    },
+    {
+      "@id": "d:rule-release-gate",
+      "@type": [
+        "mvc:SemanticRule",
+        "mvc:SemanticAsset"
+      ],
+      "mvc:iriTemplate": "https://example.org/data/mvc#rule-release-gate"
+    },
+    {
+      "@id": "d:cq-17",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-12"
+      }
+    },
+    {
+      "@id": "std:CM-SemanticAsset",
+      "@type": "mvc:ConceptModel",
+      "label": [
+        {
+          "@language": "zh",
+          "@value": "语义资产"
+        },
+        {
+          "@language": "en",
+          "@value": "Semantic Asset"
+        }
+      ],
+      "mvc:definedIn": {
+        "@id": "d:ns-std"
+      },
+      "mvc:iriTemplate": "https://example.org/onto/std-digital#CM-SemanticAsset",
+      "sourceId": "SRC-B"
+    },
+    {
+      "@id": "ep:MeteringPoint",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "计量点"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:Instance"
+      }
+    },
+    {
+      "@id": "mvc:governedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "mvc:AgentAction"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "受治理于"
+      },
+      "rdfs:range": {
+        "@id": "mvc:SemanticRule"
+      }
+    },
+    {
+      "@id": "mvc:consumes",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "mvc:AgentAction"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "消费语义资产"
+      },
+      "rdfs:range": {
+        "@id": "mvc:SemanticAsset"
+      }
+    },
+    {
+      "@id": "mvc:Clause",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "标准条款"
+      }
+    },
+    {
+      "@id": "mvc:GovernedAction",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "zh",
+        "@value": "A-07：动作必须有 governing 语义规则；由 SHACL AgentActionShape 强制。"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "受治理动作"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "mvc:AgentAction"
+        },
+        {
+          "@id": "_:n8c42f5fae90440a1bec281d48d3c4b7db2"
+        }
+      ]
+    },
+    {
+      "@id": "_:n8c42f5fae90440a1bec281d48d3c4b7db2",
+      "@type": "owl:Restriction",
+      "owl:onProperty": {
+        "@id": "mvc:governedBy"
+      },
+      "owl:someValuesFrom": {
+        "@id": "mvc:SemanticRule"
+      }
+    },
+    {
+      "@id": "mvc:derivedFrom",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "mvc:InferenceResult"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "推导自"
+      },
+      "rdfs:range": {
+        "@id": "mvc:SemanticAsset"
+      }
+    },
+    {
+      "@id": "d:cq-12",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-10"
+      }
+    },
+    {
+      "@id": "d:cq-20",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-20"
+      }
+    },
+    {
+      "@id": "mvc:SemanticModel",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "语义模型"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:StaticSemanticAsset"
+      }
+    },
+    {
+      "@id": "d:ci-18",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "智能体动作受治理/可发现/可审计"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-06"
+      }
+    },
+    {
+      "@id": "mvc:InferenceResult",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "推理结果"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:DynamicSemanticAsset"
+      }
+    },
+    {
+      "@id": "d:ev-05",
+      "@type": [
+        "mvc:ConformanceEvidence",
+        "mvc:SemanticAsset"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "evidence/alignment_evidence.json"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#ev-05",
+      "mvc:mapsToCapability": [
+        {
+          "@id": "d:ci-13"
+        },
+        {
+          "@id": "d:ci-14"
+        },
+        {
+          "@id": "d:ci-15"
+        },
+        {
+          "@id": "d:ci-16"
+        }
+      ],
+      "verificationStatus": "satisfied"
+    },
+    {
+      "@id": "d:act-writeback-alignment",
+      "@type": "mvc:AgentAction",
+      "auditRequired": "true",
+      "label": {
+        "@language": "zh",
+        "@value": "写回对齐关系"
+      },
+      "mvc:consumes": {
+        "@id": "d:al-03"
+      },
+      "mvc:governedBy": {
+        "@id": "d:rule-no-escalation"
+      },
+      "mvc:loggedIn": {
+        "@id": "d:ar-03"
+      },
+      "requiredPermission": "semantic:write"
+    },
+    {
+      "@id": "d:ci-08",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "数据属性与对象属性区分"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-02"
+      }
+    },
+    {
+      "@id": "d:ar-02",
+      "@type": [
+        "mvc:AuditRecord",
+        "mvc:SemanticAsset"
+      ],
+      "issuedAt": "2026-12-06T18:01:00+08:00",
+      "label": {
+        "@language": "zh",
+        "@value": "推理动作审计记录"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#ar-02"
+    },
+    {
+      "@id": "mvc:iriTemplate",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "mvc:SemanticAsset"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "IRI 模板"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "https://example.org/onto/electric-power",
+      "@type": "owl:Ontology",
+      "dct:title": {
+        "@language": "zh",
+        "@value": "电力能源行业扩展"
+      },
+      "owl:imports": {
+        "@id": "https://example.org/onto/mvc-core"
+      },
+      "owl:versionIRI": {
+        "@id": "https://example.org/onto/electric-power/0.2.0"
+      },
+      "owl:versionInfo": "0.2.0"
+    },
+    {
+      "@id": "mvc:validatesItem",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "mvc:CompetencyQuestion"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "验证能力项"
+      },
+      "rdfs:range": {
+        "@id": "mvc:CapabilityItem"
+      }
+    },
+    {
+      "@id": "mvc:CoreOntology",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "核心本体命名空间"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:Namespace"
+      }
+    },
+    {
+      "@id": "mvc:issuedAt",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "发生时间"
+      },
+      "rdfs:range": {
+        "@id": "xsd:dateTime"
+      }
+    },
+    {
+      "@id": "d:al-04",
+      "@type": [
+        "mvc:AlignmentRelation",
+        "mvc:SemanticAsset"
+      ],
+      "alignmentType": "exactMatch",
+      "label": {
+        "@language": "zh",
+        "@value": "异词同义：语义资产 ↔ Semantic Asset"
+      },
+      "mvc:derivedFrom": {
+        "@id": "d:asset-semantic-model"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#al-04"
+    },
+    {
+      "@id": "d:clause-pending",
+      "@type": "mvc:Clause",
+      "clauseNo": "见 conformance/标准符合性对照表.md（36 行逐条核验）",
+      "label": {
+        "@language": "zh",
+        "@value": "条款号与原文摘要：已依据正式文本逐条核验并回填"
+      }
+    },
+    {
+      "@id": "d:cq-14",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-18"
+      }
+    },
+    {
+      "@id": "d:rev-01",
+      "@type": [
+        "mvc:RevocationRecord",
+        "mvc:SemanticAsset"
+      ],
+      "issuedAt": "2026-12-06T18:03:00+08:00",
+      "label": {
+        "@language": "zh",
+        "@value": "权限撤销记录（不可因模型回退复活）"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#rev-01"
+    },
+    {
+      "@id": "d:qd-semantic",
+      "@type": "mvc:QualityDimension",
+      "label": {
+        "@language": "zh",
+        "@value": "语义质量"
+      }
+    },
+    {
+      "@id": "mvc:clauseNo",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "mvc:Clause"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "条款号(人工核验位)"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "d:ci-01",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "范围与需求界定"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-01"
+      }
+    },
+    {
+      "@id": "d:ver-v0-1-0",
+      "@type": "mvc:Version",
+      "label": {
+        "@language": "zh",
+        "@value": "验证试点缺陷版本（留档）"
+      },
+      "versionTag": "0.1.0"
+    },
+    {
+      "@id": "d:cq-16",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-07"
+      }
+    },
+    {
+      "@id": "mvc:ValidationCase",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "验证用例"
+      }
+    },
+    {
+      "@id": "d:cq-18",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-20"
+      }
+    },
+    {
+      "@id": "d:al-01",
+      "@type": [
+        "mvc:AlignmentRelation",
+        "mvc:SemanticAsset"
+      ],
+      "alignmentType": "synonym",
+      "label": {
+        "@language": "zh",
+        "@value": "异词同义：规范条项 ↔ 标准条款"
+      },
+      "mvc:derivedFrom": {
+        "@id": "d:asset-core-concept-model"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#al-01"
+    },
+    {
+      "@id": "mvc:SemanticRule",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "语义规则"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:StaticSemanticAsset"
+      }
+    },
+    {
+      "@id": "mvc:CompetencyQuestion",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "能力问题(CQ)"
+      }
+    },
+    {
+      "@id": "d:pr-auditor",
+      "@type": "mvc:Principal",
+      "label": {
+        "@language": "zh",
+        "@value": "审计主体"
+      },
+      "mvc:authorizedFor": [
+        {
+          "@id": "d:ar-01"
+        },
+        {
+          "@id": "d:ar-02"
+        },
+        {
+          "@id": "d:ar-03"
+        }
+      ],
+      "mvc:grantedPermission": "semantic:read"
+    },
+    {
+      "@id": "d:ci-20",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "四维质量评估与量化指标"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-07"
+      }
+    },
+    {
+      "@id": "mvc:loggedIn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "mvc:AgentAction"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "留痕于"
+      },
+      "rdfs:range": {
+        "@id": "mvc:AuditRecord"
+      }
+    },
+    {
+      "@id": "mvc:Permission",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "授权"
+      }
+    },
+    {
+      "@id": "d:qd-reachability",
+      "@type": "mvc:QualityDimension",
+      "label": {
+        "@language": "zh",
+        "@value": "数据可达性"
+      }
+    },
+    {
+      "@id": "d:ci-06",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "Turtle + JSON-LD 双导出"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-02"
+      }
+    },
+    {
+      "@id": "d:cq-13",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-10"
+      }
+    },
+    {
+      "@id": "d:act-query-capability-coverage",
+      "@type": "mvc:AgentAction",
+      "auditRequired": "true",
+      "label": {
+        "@language": "zh",
+        "@value": "查询能力项覆盖"
+      },
+      "mvc:consumes": {
+        "@id": "d:asset-core-concept-model"
+      },
+      "mvc:governedBy": {
+        "@id": "d:rule-release-gate"
+      },
+      "mvc:loggedIn": {
+        "@id": "d:ar-01"
+      },
+      "requiredPermission": "semantic:read"
+    },
+    {
+      "@id": "mvc:Version",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "版本"
+      }
+    },
+    {
+      "@id": "mvc:IndustryExtension",
+      "@type": "owl:Class",
+      "owl:disjointWith": {
+        "@id": "mvc:CoreOntology"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "行业扩展命名空间"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:Namespace"
+      }
+    },
+    {
+      "@id": "d:ci-19",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "版本比对/发布门禁/回滚归档"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-07"
+      }
+    },
+    {
+      "@id": "d:qd-structural",
+      "@type": "mvc:QualityDimension",
+      "label": {
+        "@language": "zh",
+        "@value": "结构质量"
+      }
+    },
+    {
+      "@id": "d:act-materialize-inference",
+      "@type": "mvc:AgentAction",
+      "auditRequired": "true",
+      "label": {
+        "@language": "zh",
+        "@value": "物化推理结果"
+      },
+      "mvc:consumes": {
+        "@id": "d:ir-01"
+      },
+      "mvc:governedBy": {
+        "@id": "d:rule-align-type"
+      },
+      "mvc:loggedIn": {
+        "@id": "d:ar-02"
+      },
+      "requiredPermission": "semantic:infer"
+    },
+    {
+      "@id": "mvc:AuditRecord",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "审计记录"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:DynamicSemanticAsset"
+      }
+    },
+    {
+      "@id": "d:cq-07",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-15"
+      }
+    },
+    {
+      "@id": "d:ev-01",
+      "@type": [
+        "mvc:ConformanceEvidence",
+        "mvc:SemanticAsset"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "evidence/cq_report.json"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#ev-01",
+      "mvc:mapsToCapability": [
+        {
+          "@id": "d:ci-01"
+        },
+        {
+          "@id": "d:ci-02"
+        },
+        {
+          "@id": "d:ci-12"
+        }
+      ],
+      "verificationStatus": "satisfied"
+    },
+    {
+      "@id": "d:cq-05",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-16"
+      }
+    },
+    {
+      "@id": "d:ci-12",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "CQ 能力问题验证"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-01"
+      }
+    },
+    {
+      "@id": "mvc:ConformanceEvidence",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "符合性证据"
+      }
+    },
+    {
+      "@id": "d:al-03",
+      "@type": [
+        "mvc:AlignmentRelation",
+        "mvc:SemanticAsset"
+      ],
+      "alignmentType": "closeMatch",
+      "label": {
+        "@language": "zh",
+        "@value": "行业级 ↔ 通用级：电价规则 ≈ 语义规则"
+      },
+      "mvc:derivedFrom": {
+        "@id": "d:asset-semantic-model"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#al-03"
+    },
+    {
+      "@id": "d:rule-align-type",
+      "@type": [
+        "mvc:SemanticRule",
+        "mvc:SemanticAsset"
+      ],
+      "mvc:iriTemplate": "https://example.org/data/mvc#rule-align-type"
+    },
+    {
+      "@id": "mvc:extends",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:TransitiveProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "mvc:IndustryExtension"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "扩展自"
+      },
+      "rdfs:range": {
+        "@id": "mvc:Namespace"
+      }
+    },
+    {
+      "@id": "d:ar-01",
+      "@type": [
+        "mvc:AuditRecord",
+        "mvc:SemanticAsset"
+      ],
+      "issuedAt": "2026-12-06T18:00:00+08:00",
+      "label": {
+        "@language": "zh",
+        "@value": "查询动作审计记录"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#ar-01"
+    },
+    {
+      "@id": "d:ci-09",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "定义域/值域/关系方向"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-03"
+      }
+    },
+    {
+      "@id": "mvc:CapabilityItem",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "能力项"
+      }
+    },
+    {
+      "@id": "d:std-tc609",
+      "@type": "mvc:Standard",
+      "label": {
+        "@language": "zh",
+        "@value": "GB/T 48000.3—2026《标准数字化 第3部分：本体建模要求》（归口 SAC/SWG29）"
+      },
+      "mvc:hasClause": {
+        "@id": "d:clause-pending"
+      }
+    },
+    {
+      "@id": "std:CM-CapabilityItem",
+      "@type": "mvc:ConceptModel",
+      "label": [
+        {
+          "@language": "zh",
+          "@value": "能力项"
+        },
+        {
+          "@language": "en",
+          "@value": "Capability Item"
+        }
+      ],
+      "mvc:definedIn": {
+        "@id": "d:ns-std"
+      },
+      "mvc:iriTemplate": "https://example.org/onto/std-digital#CM-CapabilityItem",
+      "sourceId": "SRC-B"
+    },
+    {
+      "@id": "ep:BillingItem",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "账单计费项"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:Instance"
+      }
+    },
+    {
+      "@id": "d:ci-05",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "OWL2/RDF 形式化编码"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-02"
+      }
+    },
+    {
+      "@id": "d:ci-15",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "语义对齐"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-05"
+      }
+    },
+    {
+      "@id": "d:ev-08",
+      "@type": [
+        "mvc:ConformanceEvidence",
+        "mvc:SemanticAsset"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "标准条款号与原文核验（人工核验位）"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#ev-08",
+      "mvc:mapsToCapability": {
+        "@id": "d:ci-10"
+      },
+      "verificationStatus": "pending-human-review"
+    },
+    {
+      "@id": "d:ci-16",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "语义资产（静态/动态）"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-05"
+      }
+    },
+    {
+      "@id": "d:ver-v0-2-0",
+      "@type": "mvc:Version",
+      "mvc:supersedes": {
+        "@id": "d:ver-v0-1-0"
+      },
+      "versionTag": "0.2.0"
+    },
+    {
+      "@id": "d:asset-semantic-model",
+      "@type": [
+        "mvc:SemanticModel",
+        "mvc:SemanticAsset"
+      ],
+      "mvc:iriTemplate": "https://example.org/data/mvc#asset-semantic-model"
+    },
+    {
+      "@id": "mvc:evidencedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "mvc:CapabilityItem"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "由...举证"
+      },
+      "rdfs:range": {
+        "@id": "mvc:ConformanceEvidence"
+      }
+    },
+    {
+      "@id": "mvc:AlignmentRelation",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "对齐关系"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:DynamicSemanticAsset"
+      }
+    },
+    {
+      "@id": "d:ci-14",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "语义映射"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-05"
+      }
+    },
+    {
+      "@id": "d:cq-06",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-11"
+      }
+    },
+    {
+      "@id": "mvc:mapsToCapability",
+      "@type": "owl:ObjectProperty",
+      "owl:inverseOf": {
+        "@id": "mvc:evidencedBy"
+      },
+      "rdfs:domain": {
+        "@id": "mvc:ConformanceEvidence"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "映射到能力项"
+      },
+      "rdfs:range": {
+        "@id": "mvc:CapabilityItem"
+      }
+    },
+    {
+      "@id": "mvc:consumesViaNamespace",
+      "@type": "owl:ObjectProperty",
+      "owl:propertyChainAxiom": {
+        "@list": [
+          {
+            "@id": "mvc:consumes"
+          },
+          {
+            "@id": "mvc:definedIn"
+          }
+        ]
+      },
+      "rdfs:domain": {
+        "@id": "mvc:AgentAction"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "沿命名空间消费"
+      },
+      "rdfs:range": {
+        "@id": "mvc:Namespace"
+      }
+    },
+    {
+      "@id": "mvc:AgentAction",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "智能体动作(一等公民)"
+      }
+    },
+    {
+      "@id": "d:cq-08",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-17"
+      }
+    },
+    {
+      "@id": "mvc:DynamicSemanticAsset",
+      "@type": "owl:Class",
+      "owl:disjointWith": {
+        "@id": "mvc:StaticSemanticAsset"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "动态语义资产"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:SemanticAsset"
+      }
+    },
+    {
+      "@id": "mvc:Namespace",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "命名空间"
+      }
+    },
+    {
+      "@id": "mvc:SemanticAsset",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "语义资产"
+      }
+    },
+    {
+      "@id": "d:al-02",
+      "@type": [
+        "mvc:AlignmentRelation",
+        "mvc:SemanticAsset"
+      ],
+      "alignmentType": "homonym",
+      "label": {
+        "@language": "zh",
+        "@value": "同词异义：口径(SRC-A 统计口径) ⊥ 口径(SRC-C 计费口径)"
+      },
+      "mvc:derivedFrom": {
+        "@id": "d:asset-core-concept-model"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#al-02"
+    },
+    {
+      "@id": "mvc:sourceId",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "mvc:ConceptModel"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "来源标识"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "mvc:definedIn",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "mvc:ConceptModel"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "定义于命名空间"
+      },
+      "rdfs:range": {
+        "@id": "mvc:Namespace"
+      }
+    },
+    {
+      "@id": "mvc:hasClause",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "mvc:Standard"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "包含条款"
+      },
+      "rdfs:range": {
+        "@id": "mvc:Clause"
+      }
+    },
+    {
+      "@id": "d:ci-13",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "语义标识"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-05"
+      }
+    },
+    {
+      "@id": "std:TermContribution",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "术语贡献记录"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:ConformanceEvidence"
+      }
+    },
+    {
+      "@id": "mvc:verificationStatus",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "mvc:ConformanceEvidence"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "核验状态"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "d:rule-audit-mandatory",
+      "@type": [
+        "mvc:SemanticRule",
+        "mvc:SemanticAsset"
+      ],
+      "mvc:iriTemplate": "https://example.org/data/mvc#rule-audit-mandatory"
+    },
+    {
+      "@id": "mvc:RevocationRecord",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "权限撤销记录"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:AuditRecord"
+      }
+    },
+    {
+      "@id": "d:cq-03",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-08"
+      }
+    },
+    {
+      "@id": "std:NormativeClause",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "规范性条款"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:Clause"
+      }
+    },
+    {
+      "@id": "d:cq-02",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-04"
+      }
+    },
+    {
+      "@id": "d:ci-11",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "SHACL 约束校验"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-02"
+      }
+    },
+    {
+      "@id": "mvc:passRate",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "通过率"
+      },
+      "rdfs:range": {
+        "@id": "xsd:decimal"
+      }
+    },
+    {
+      "@id": "https://example.org/onto/std-digital",
+      "@type": "owl:Ontology",
+      "dct:title": {
+        "@language": "zh",
+        "@value": "标准数字化行业扩展"
+      },
+      "owl:imports": {
+        "@id": "https://example.org/onto/mvc-core"
+      },
+      "owl:versionIRI": {
+        "@id": "https://example.org/onto/std-digital/0.2.0"
+      },
+      "owl:versionInfo": "0.2.0"
+    },
+    {
+      "@id": "d:ci-03",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "类与实例显式区分"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-02"
+      }
+    },
+    {
+      "@id": "ep:TariffRule",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "电价规则"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:SemanticRule"
+      }
+    },
+    {
+      "@id": "mvc:requiredPermission",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "mvc:AgentAction"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "前置权限"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "mvc:StaticSemanticAsset",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "静态语义资产"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:SemanticAsset"
+      }
+    },
+    {
+      "@id": "d:ns-core",
+      "@type": [
+        "mvc:CoreOntology",
+        "mvc:Namespace"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "通用级核心本体命名空间"
+      },
+      "namespaceIRI": "https://example.org/onto/mvc-core#"
+    },
+    {
+      "@id": "std:CM-StandardClause",
+      "@type": "mvc:ConceptModel",
+      "label": [
+        {
+          "@language": "zh",
+          "@value": "标准条款"
+        },
+        {
+          "@language": "en",
+          "@value": "Normative Clause"
+        }
+      ],
+      "mvc:definedIn": {
+        "@id": "d:ns-std"
+      },
+      "mvc:iriTemplate": "https://example.org/onto/std-digital#NormativeClause",
+      "sourceId": "SRC-B"
+    },
+    {
+      "@id": "mvc:supersedes",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "mvc:Version"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "取代版本"
+      },
+      "rdfs:range": {
+        "@id": "mvc:Version"
+      }
+    },
+    {
+      "@id": "mvc:versionTag",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "mvc:Version"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "版本标签"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "d:ir-01",
+      "@type": [
+        "mvc:InferenceResult",
+        "mvc:SemanticAsset"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "推理链路可追溯记录"
+      },
+      "mvc:derivedFrom": {
+        "@id": "d:asset-core-concept-model"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#ir-01"
+    },
+    {
+      "@id": "d:asset-core-shacl",
+      "@type": [
+        "mvc:SemanticRule",
+        "mvc:SemanticAsset"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "SHACL 约束集"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#asset-core-shacl"
+    },
+    {
+      "@id": "mvc:alignmentType",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "mvc:AlignmentRelation"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "对齐类型"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "d:cq-19",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-12"
+      }
+    },
+    {
+      "@id": "mvc:Principal",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "权限主体"
+      }
+    },
+    {
+      "@id": "mvc:alignedWith",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:SymmetricProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "mvc:ConceptModel"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "对齐于"
+      },
+      "rdfs:range": {
+        "@id": "mvc:ConceptModel"
+      }
+    },
+    {
+      "@id": "mvc:QualityDimension",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "质量维度"
+      }
+    },
+    {
+      "@id": "mvc:Standard",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "标准文件"
+      }
+    },
+    {
+      "@id": "d:ci-07",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "全局唯一 IRI"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-02"
+      }
+    },
+    {
+      "@id": "mvc:authorizedFor",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "mvc:Principal"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "显式授权于"
+      },
+      "rdfs:range": {
+        "@id": "mvc:SemanticAsset"
+      }
+    },
+    {
+      "@id": "mvc:ConceptModel",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "概念模型"
+      },
+      "rdfs:subClassOf": {
+        "@id": "mvc:StaticSemanticAsset"
+      }
+    },
+    {
+      "@id": "mvc:grantedPermission",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "mvc:Principal"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "已授予的权限标签"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "ep:CM-TariffRule",
+      "@type": "mvc:ConceptModel",
+      "label": {
+        "@language": "zh",
+        "@value": "电价规则"
+      },
+      "mvc:alignedWith": {
+        "@id": "std:CM-CapabilityItem"
+      },
+      "mvc:definedIn": {
+        "@id": "d:ns-ep"
+      },
+      "mvc:iriTemplate": "https://example.org/onto/electric-power#CM-TariffRule",
+      "skos:closeMatch": {
+        "@id": "mvc:SemanticRule"
+      },
+      "sourceId": "SRC-C"
+    },
+    {
+      "@id": "d:cq-01",
+      "@type": "mvc:CompetencyQuestion",
+      "mvc:validatesItem": {
+        "@id": "d:ci-03"
+      }
+    },
+    {
+      "@id": "d:ci-10",
+      "@type": "mvc:CapabilityItem",
+      "label": {
+        "@language": "zh",
+        "@value": "本体公理与一致性"
+      },
+      "mvc:evidencedBy": {
+        "@id": "d:ev-03"
+      }
+    },
+    {
+      "@id": "d:rule-no-escalation",
+      "@type": [
+        "mvc:SemanticRule",
+        "mvc:SemanticAsset"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "映射/近似/继承不自动扩大授权"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#rule-no-escalation"
+    },
+    {
+      "@id": "mvc:auditRequired",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "mvc:AgentAction"
+      },
+      "rdfs:label": {
+        "@language": "zh",
+        "@value": "必须留痕"
+      },
+      "rdfs:range": {
+        "@id": "xsd:boolean"
+      }
+    },
+    {
+      "@id": "d:ev-02",
+      "@type": [
+        "mvc:ConformanceEvidence",
+        "mvc:SemanticAsset"
+      ],
+      "label": {
+        "@language": "zh",
+        "@value": "evidence/shacl_report.ttl + core.jsonld"
+      },
+      "mvc:iriTemplate": "https://example.org/data/mvc#ev-02",
+      "mvc:mapsToCapability": [
+        {
+          "@id": "d:ci-03"
+        },
+        {
+          "@id": "d:ci-04"
+        },
+        {
+          "@id": "d:ci-05"
+        },
+        {
+          "@id": "d:ci-06"
+        },
+        {
+          "@id": "d:ci-07"
+        },
+        {
+          "@id": "d:ci-08"
+        },
+        {
+          "@id": "d:ci-11"
+        }
+      ],
+      "verificationStatus": "satisfied"
+    },
+    {
+      "@id": "d:pr-guest",
+      "@type": "mvc:Principal",
+      "label": {
+        "@language": "zh",
+        "@value": "未授权主体"
+      }
+    }
+  ]
+}

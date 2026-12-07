@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-07T15:49:18+08:00",
+  "ontology_graph_sha256": "b4b6321a78978205952aca52a8e183d46e53d8c220bd62b356af3f2198bacff8",
+  "shacl_conforms": true,
+  "shacl_violations": 0,
+  "semantic_conflicts": [],
+  "semantic_conflict_count": 0,
+  "inference_closure_size": 52,
+  "inference_rules_fired": [
+    "R-DOMAIN",
+    "R-INVERSE",
+    "R-PROPERTY-CHAIN",
+    "R-SUBCLASS-TRANS",
+    "R-SYMMETRIC",
+    "R-TYPE-UP"
+  ],
+  "inference_consistency": true,
+  "cq_total": 20,
+  "cq_passed": 20,
+  "cq_pass_rate": 1.0,
+  "overall_consistent": true
+}

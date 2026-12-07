@@ -1,0 +1,425 @@
+{
+  "generated_at": "2026-12-07T15:49:17+08:00",
+  "claim_level_policy": "E0 自测映射为主；E1 需 Zenodo 版本 DOI 回填后方可升级；E2–E4 有多少写多少",
+  "l0_doi": null,
+  "l0_doi_status": "PENDING_ZENODO_RELEASE (N-01)",
+  "level_scale": {
+    "E5": "正式署名（起草人/参编单位名单）",
+    "E4": "第三方采纳（须有处理表/汇总记录）",
+    "E3": "组织级参与（WG 清单、CG 贡献、PR 合并）",
+    "E2": "个人公开规范（I-D、Contributors Collection，非标准未评审）",
+    "E1": "可复现工件（Zenodo 版本 DOI + release + CI 报告）",
+    "E0": "自测映射（符合性对照表、模拟编制说明，非认证非送审）"
+  },
+  "entries": [
+    {
+      "id": "evidence/access_control_report.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 1158
+    },
+    {
+      "id": "evidence/agent_actions.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 1351
+    },
+    {
+      "id": "evidence/agent_audit_log.jsonl",
+      "date": "2026-12-07",
+      "type": "jsonl",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 4925
+    },
+    {
+      "id": "evidence/agent_session.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 4426
+    },
+    {
+      "id": "evidence/agent_trace.jsonl",
+      "date": "2026-12-07",
+      "type": "jsonl",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 4475
+    },
+    {
+      "id": "evidence/agent_writeback.ttl",
+      "date": "2026-12-07",
+      "type": "ttl",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 24183
+    },
+    {
+      "id": "evidence/agent_writeback_shacl.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 105
+    },
+    {
+      "id": "evidence/alignment_evidence.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 11358
+    },
+    {
+      "id": "evidence/archive/pre_rollback_to_0.1.0.ttl",
+      "date": "2026-12-07",
+      "type": "ttl",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 23626
+    },
+    {
+      "id": "evidence/audit_profile.md",
+      "date": "2026-12-07",
+      "type": "md",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 2014
+    },
+    {
+      "id": "evidence/breaking_change_report.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 502
+    },
+    {
+      "id": "evidence/conformance_matrix.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 49748
+    },
+    {
+      "id": "evidence/consistency_report.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 583
+    },
+    {
+      "id": "evidence/core.jsonld",
+      "date": "2026-12-07",
+      "type": "jsonld",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 47048
+    },
+    {
+      "id": "evidence/core_snapshot.ttl",
+      "date": "2026-12-07",
+      "type": "ttl",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 23626
+    },
+    {
+      "id": "evidence/cq_report.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 15699
+    },
+    {
+      "id": "evidence/governance_report.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 3155
+    },
+    {
+      "id": "evidence/inference_summary.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 989
+    },
+    {
+      "id": "evidence/inference_trace.jsonl",
+      "date": "2026-12-07",
+      "type": "jsonl",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 31217
+    },
+    {
+      "id": "evidence/invariant_counterexamples.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 1817
+    },
+    {
+      "id": "evidence/metrics.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 2366
+    },
+    {
+      "id": "evidence/ontology_stats.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 608
+    },
+    {
+      "id": "evidence/pilot/failure_v0.1.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 1545
+    },
+    {
+      "id": "evidence/pilot/success_v0.2.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 1862
+    },
+    {
+      "id": "evidence/release_gate.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 1580
+    },
+    {
+      "id": "evidence/rollback_drill.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 755
+    },
+    {
+      "id": "evidence/shacl_report.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 143
+    },
+    {
+      "id": "evidence/shacl_report.ttl",
+      "date": "2026-12-07",
+      "type": "ttl",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 147
+    },
+    {
+      "id": "evidence/version_diff.json",
+      "date": "2026-12-07",
+      "type": "json",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 5270
+    },
+    {
+      "id": "evidence/versions/v0.1.0.ttl",
+      "date": "2026-12-07",
+      "type": "ttl",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 23642
+    },
+    {
+      "id": "evidence/versions/v0.2.0.ttl",
+      "date": "2026-12-07",
+      "type": "ttl",
+      "url_or_doi": null,
+      "role": "自测工件",
+      "claim_level": "E0",
+      "target_position": "两包共用",
+      "criteria": "对应判据见 conformance/标准符合性对照表.md",
+      "size_bytes": 23626
+    }
+  ],
+  "human_items": [
+    {
+      "id": "N-01",
+      "item": "Zenodo 版本 DOI 与 GitHub release 集成",
+      "level": "E1",
+      "position": "两包共用"
+    },
+    {
+      "id": "N-02",
+      "item": "IRI/PURL 可解析注册",
+      "level": "E1",
+      "position": "两包共用"
+    },
+    {
+      "id": "N-03",
+      "item": "CITATION.cff 作者与 ORCID 回填",
+      "level": "E1",
+      "position": "两包共用"
+    },
+    {
+      "id": "N-04",
+      "item": "A4 标准查重真实检索记录",
+      "level": "E0",
+      "position": "Package-A"
+    },
+    {
+      "id": "N-05",
+      "item": "A1/A2/A3 模拟件对外使用前的体例与合规校核",
+      "level": "E0",
+      "position": "Package-A"
+    },
+    {
+      "id": "N-06",
+      "item": "B3 升级为第三方推理器 / Agent 框架比对",
+      "level": "E0",
+      "position": "Package-B"
+    },
+    {
+      "id": "N-07",
+      "item": "B1 研究报告图表排版与政策建议口径",
+      "level": "E0",
+      "position": "Package-B"
+    },
+    {
+      "id": "N-08",
+      "item": "标准事件触发的外部留痕（意见/案例/PR）",
+      "level": "E2/E3/E4",
+      "position": "两包"
+    },
+    {
+      "id": "N-09",
+      "item": "CI 在真实仓库运行并留存报告",
+      "level": "E1",
+      "position": "两包共用"
+    },
+    {
+      "id": "N-10",
+      "item": "量化业务指标实测回填",
+      "level": "E0",
+      "position": "Package-B"
+    }
+  ],
+  "boundaries": [
+    "模拟件必须标注「模拟/自测」：A2、A3 为按法定要素自写的练习件，不是送审材料，不能写成「已提交/已采纳」。",
+    "不碰证书与参编表述：CAICT 相关能力要求属牵头编制+专项测试/贯标，未见国标或行标编号；「本体智能体能力要求」证书依据为企业标准 Q/KXYCS122-2026。",
+    "不宣称存在国家统一本体库/官方顶层本体：官方口径为「通用级+行业级二级架构、RDF/OWL2 表达、语义映射对齐、基于语义的可信访问控制」，顶层本体仅是参与国际研制。",
+    "不把自测说成认证、I-D 说成标准、意见说成采纳；E0/E1 是当前主力，必须诚实标注。"
+  ]
+}

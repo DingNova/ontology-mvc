@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-07T15:49:15+08:00",
+  "model_version": "0.2.0",
+  "rules": [
+    "概念映射、近似或继承不自动扩大授权",
+    "权限撤销后不因模型回退而恢复",
+    "授权唯一依据为 mvc:authorizedFor 显式授权"
+  ],
+  "grants_snapshot": {
+    "https://example.org/data/mvc#pr-analyst": [
+      "https://example.org/data/mvc#asset-core-concept-model",
+      "https://example.org/data/mvc#asset-core-shacl",
+      "https://example.org/data/mvc#asset-semantic-model"
+    ],
+    "https://example.org/data/mvc#pr-auditor": [
+      "https://example.org/data/mvc#ar-01",
+      "https://example.org/data/mvc#ar-02",
+      "https://example.org/data/mvc#ar-03"
+    ]
+  },
+  "permission_labels": {
+    "https://example.org/data/mvc#pr-analyst": [
+      "semantic:infer",
+      "semantic:read",
+      "semantic:write"
+    ],
+    "https://example.org/data/mvc#pr-auditor": [
+      "semantic:read"
+    ]
+  },
+  "revocations": [],
+  "events": [
+    {
+      "ts": "2026-12-07T15:49:15+08:00",
+      "code": "NO_ESCALATION_CHECKED",
+      "records": 5,
+      "escalations": 0
+    }
+  ]
+}
